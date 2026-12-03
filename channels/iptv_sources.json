@@ -1,18 +1,43 @@
 [
   {
-    "id": "alkass_live",
-    "name": "Alkass Live TV",
-    "url": "http://shoof.alkass.net/live-tv"
-  },
-  {
     "id": "alwan_ch1_s1",
     "name": "Alwan Channel 1 Server 1",
     "url": "https://alwanlive.stream/?channel=1&server=1"
   },
   {
-    "id": "roya_live",
-    "name": "Roya Live TV",
-    "url": "https://roya.tv/live-stream/1"
+    "id": "alwan_ch2_s1",
+    "name": "Alwan Channel 2 Server 1",
+    "url": "https://alwanlive.stream/?channel=2&server=1"
+  },
+  {
+    "id": "alwan_ch3_s1",
+    "name": "Alwan Channel 3 Server 1",
+    "url": "https://alwanlive.stream/?channel=3&server=1"
+  },
+  {
+    "id": "alwan_ch4_s1",
+    "name": "Alwan Channel 4 Server 1",
+    "url": "https://alwanlive.stream/?channel=4&server=1"
+  },
+  {
+    "id": "alwan_ch5_s1",
+    "name": "Alwan Channel 5 Server 1",
+    "url": "https://alwanlive.stream/?channel=5&server=1"
+  },
+  {
+    "id": "alwan_ch6_s1",
+    "name": "Alwan Channel 6 Server 1",
+    "url": "https://alwanlive.stream/?channel=6&server=1"
+  },
+  {
+    "id": "alwan_ch7_s1",
+    "name": "Alwan Channel 7 Server 1",
+    "url": "https://alwanlive.stream/?channel=7&server=1"
+  },
+  {
+    "id": "alwan_ch8_s1",
+    "name": "Alwan Channel 8 Server 1",
+    "url": "https://alwanlive.stream/?channel=8&server=1"
   },
   {
     "id": "almamlaka_live",
