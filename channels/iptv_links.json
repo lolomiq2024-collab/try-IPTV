@@ -9,7 +9,7 @@
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2026-12-03T08:37:15.332901+00:00"
+    "updated_at": "2026-12-03T08:46:29.339732+00:00"
   },
   "alwan_ch1_s1": {
     "id": "alwan_ch1_s1",
@@ -21,6 +21,18 @@
     "last_extracted_stream": "https://sportlive.cfd:1234/8k-bein1/tracks-v1a1/mono.m3u8",
     "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2026-12-03T08:37:15.332901+00:00"
+    "updated_at": "2026-12-03T08:46:29.339732+00:00"
+  },
+  "roya_live": {
+    "id": "roya_live",
+    "name": "Roya Live TV",
+    "source_url": "https://roya.tv/live-stream/1",
+    "page_url": "https://roya.tv/live-stream/1",
+    "stream_url": null,
+    "referer": null,
+    "last_extracted_stream": null,
+    "candidates_count": 0,
+    "status": "no_stream_found",
+    "updated_at": "2026-12-03T08:46:29.339732+00:00"
   }
 }
