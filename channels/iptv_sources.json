@@ -1,0 +1,12 @@
+[
+  {
+    "id": "alkass_live",
+    "name": "Alkass Live TV",
+    "url": "http://shoof.alkass.net/live-tv"
+  },
+  {
+    "id": "alwan_ch1_s1",
+    "name": "Alwan Channel 1 Server 1",
+    "url": "https://alwanlive.stream/?channel=1&server=1"
+  }
+]
