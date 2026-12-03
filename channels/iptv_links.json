@@ -9,7 +9,7 @@
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2026-12-03T08:46:29.339732+00:00"
+    "updated_at": "2026-12-03T09:05:25.581549+00:00"
   },
   "alwan_ch1_s1": {
     "id": "alwan_ch1_s1",
@@ -21,7 +21,7 @@
     "last_extracted_stream": "https://sportlive.cfd:1234/8k-bein1/tracks-v1a1/mono.m3u8",
     "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2026-12-03T08:58:41.841034+00:00"
+    "updated_at": "2026-12-03T09:05:25.581549+00:00"
   },
   "roya_live": {
     "id": "roya_live",
@@ -33,6 +33,18 @@
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2026-12-03T08:58:41.841034+00:00"
+    "updated_at": "2026-12-03T09:05:25.581549+00:00"
+  },
+  "almamlaka_live": {
+    "id": "almamlaka_live",
+    "name": "Al Mamlaka Live TV",
+    "source_url": "https://almamlakatv.com/ar/live",
+    "page_url": "https://almamlakatv.com/ar/live",
+    "stream_url": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/playlist-hls.m3u8",
+    "referer": "https://almamlakatv.com/",
+    "last_extracted_stream": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/playlist-hls.m3u8",
+    "candidates_count": 6,
+    "status": "ok",
+    "updated_at": "2026-12-03T09:05:25.581549+00:00"
   }
 }
