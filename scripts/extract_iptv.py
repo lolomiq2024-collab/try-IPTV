@@ -46,6 +46,13 @@ def build_referer(source_url: str, final_page_url: str | None) -> str:
     return source_url
 
 
+def is_challenge_title(title: str | None) -> bool:
+    if not title:
+        return False
+    t = title.strip().lower()
+    return "just a moment" in t or "attention required" in t or "checking your browser" in t
+
+
 def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
     captured_urls = []
     interesting_requests = []
@@ -81,6 +88,20 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
         page.remove_listener("response", handle_response)
         return None, source_url, captured_urls, f"goto_error: {e}", {}
 
+    # إذا ظهرت شاشة تحقق مثل "Just a moment..." ننتظر حتى 22 ثانية لعبورها
+    max_challenge_wait = 22
+    for _ in range(max_challenge_wait):
+        try:
+            current_title = page.title()
+        except Exception:
+            current_title = ""
+        if not is_challenge_title(current_title) and not captured_urls:
+            break
+        if captured_urls:
+            break
+        page.wait_for_timeout(1000)
+
+    # محاولة النقر على أزرار التشغيل الشائعة لتحفيز المشغّل
     play_selectors = [
         "button[aria-label*='play' i]",
         ".vjs-big-play-button",
