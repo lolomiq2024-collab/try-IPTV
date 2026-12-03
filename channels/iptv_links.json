@@ -3,20 +3,24 @@
     "id": "alkass_live",
     "name": "Alkass Live TV",
     "source_url": "http://shoof.alkass.net/live-tv",
+    "page_url": "https://shoof.alkass.net/login?returnUrl=%2Flive-tv",
     "stream_url": null,
+    "referer": null,
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2026-12-03T08:22:50.638758+00:00"
+    "updated_at": "2026-12-03T08:37:15.332901+00:00"
   },
   "alwan_ch1_s1": {
     "id": "alwan_ch1_s1",
     "name": "Alwan Channel 1 Server 1",
     "source_url": "https://alwanlive.stream/?channel=1&server=1",
+    "page_url": "https://alwanlive.stream/?channel=1&server=1",
     "stream_url": "https://sportlive.cfd:1234/8k-bein1/tracks-v1a1/mono.m3u8",
+    "referer": "https://alwanlive.stream/",
     "last_extracted_stream": "https://sportlive.cfd:1234/8k-bein1/tracks-v1a1/mono.m3u8",
     "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2026-12-03T08:22:50.638758+00:00"
+    "updated_at": "2026-12-03T08:37:15.332901+00:00"
   }
 }
