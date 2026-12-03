@@ -1,0 +1,176 @@
+import json
+import os
+import re
+from datetime import datetime, timezone
+from urllib.parse import urljoin
+from playwright.sync_api import sync_playwright
+
+SOURCES_FILE = "channels/iptv_sources.json"
+OUTPUT_FILE = "channels/iptv_links.json"
+
+
+def looks_like_stream(url: str) -> bool:
+    if not url:
+        return False
+    lower = url.lower()
+    if any(ext in lower for ext in [".m3u8", ".mpd"]):
+        return True
+    if any(key in lower for key in ["playlist.m3u8", "chunklist", "manifest", "live"]) and (
+        "http://" in lower or "https://" in lower
+    ):
+        # استبعاد الصور والخطوط والملفات الثابتة الواضحة
+        if any(
+            lower.endswith(bad) or f"{bad}?" in lower
+            for bad in [".js", ".css", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".woff", ".woff2", ".ttf"]
+        ):
+            return False
+        return "m3u8" in lower or "mpd" in lower or "/live/" in lower
+    return False
+
+
+def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
+    captured_urls = []
+    seen = set()
+
+    def record_url(candidate: str):
+        if not candidate:
+            return
+        full_url = urljoin(source_url, candidate.strip())
+        if full_url not in seen and looks_like_stream(full_url):
+            seen.add(full_url)
+            captured_urls.append(full_url)
+
+    def handle_request(request):
+        record_url(request.url)
+
+    def handle_response(response):
+        record_url(response.url)
+
+    page.on("request", handle_request)
+    page.on("response", handle_response)
+
+    try:
+        page.goto(source_url, wait_until="domcontentloaded", timeout=30000)
+    except Exception as e:
+        return None, captured_urls, f"goto_error: {e}"
+
+    # محاولة النقر على أزرار التشغيل الشائعة إن وُجدت لتحفيز المشغّل
+    play_selectors = [
+        "button[aria-label*='play' i]",
+        ".vjs-big-play-button",
+        ".jw-icon-display",
+        ".plyr__control--overlaid",
+        "video",
+    ]
+    for sel in play_selectors:
+        try:
+            loc = page.locator(sel).first
+            if loc.count() > 0 and loc.is_visible():
+                loc.click(timeout=2000)
+        except Exception:
+            pass
+
+    # انتظار التقاط طلبات البث في الشبكة
+    steps = max(1, wait_seconds)
+    for _ in range(steps):
+        if captured_urls:
+            break
+        page.wait_for_timeout(1000)
+
+    # فحص عناصر <video> و<source> و<iframe> والبحث النصي عن روابط m3u8
+    try:
+        dom_candidates = page.evaluate(
+            """() => {
+                const found = [];
+                document.querySelectorAll('video, source, iframe').forEach(el => {
+                    if (el.src) found.push(el.src);
+                    if (el.currentSrc) found.push(el.currentSrc);
+                    const dataSrc = el.getAttribute('data-src') || el.getAttribute('data-url');
+                    if (dataSrc) found.push(dataSrc);
+                });
+                const html = document.documentElement.innerHTML || '';
+                const matches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.m3u8[^"'\\s<>]*/gi) || [];
+                return found.concat(matches);
+            }"""
+        )
+        for item in dom_candidates or []:
+            record_url(item)
+    except Exception:
+        pass
+
+    page.remove_listener("request", handle_request)
+    page.remove_listener("response", handle_response)
+
+    # تفضيل روابط .m3u8 الصريحة إن وجدت
+    m3u8_list = [u for u in captured_urls if ".m3u8" in u.lower()]
+    best_url = m3u8_list[0] if m3u8_list else (captured_urls[0] if captured_urls else None)
+
+    status = "ok" if best_url else "no_stream_found"
+    return best_url, captured_urls, status
+
+
+def main():
+    if not os.path.exists(SOURCES_FILE):
+        raise FileNotFoundError(f"لم يتم العثور على {SOURCES_FILE}")
+
+    with open(SOURCES_FILE, "r", encoding="utf-8") as f:
+        sources = json.load(f)
+
+    existing_output = {}
+    if os.path.exists(OUTPUT_FILE):
+        try:
+            with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+                existing_output = json.load(f)
+        except Exception:
+            existing_output = {}
+
+    now_iso = datetime.now(timezone.utc).isoformat()
+    results = existing_output if isinstance(existing_output, dict) else {}
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/124.0.0.0 Safari/537.36"
+            )
+        )
+        page = context.new_page()
+
+        for item in sources:
+            ch_id = item.get("id") or item.get("name") or item.get("url")
+            name = item.get("name", ch_id)
+            url = item.get("url")
+            if not url:
+                continue
+
+            print(f"[IPTV] Extracting: {name} ({url})")
+            stream_url, all_found, status = extract_stream_from_page(page, url, wait_seconds=12)
+
+            prev = results.get(ch_id, {})
+            final_stream = stream_url or prev.get("stream_url")
+
+            results[ch_id] = {
+                "id": ch_id,
+                "name": name,
+                "source_url": url,
+                "stream_url": final_stream,
+                "last_extracted_stream": stream_url,
+                "candidates_count": len(all_found),
+                "status": status,
+                "updated_at": now_iso,
+            }
+            print(f"   -> status={status}, stream_url={stream_url}")
+
+        browser.close()
+
+    os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(results, f, ensure_ascii=False, indent=2)
+
+    print(f"[IPTV] Saved results to {OUTPUT_FILE}")
+
+
+if __name__ == "__main__":
+    main()
