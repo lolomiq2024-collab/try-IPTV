@@ -48,12 +48,19 @@ def build_referer(source_url: str, final_page_url: str | None) -> str:
 
 def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
     captured_urls = []
+    interesting_requests = []
     seen = set()
+    seen_interesting = set()
 
     def record_url(candidate: str):
         if not candidate:
             return
         full_url = urljoin(source_url, candidate.strip())
+        lower = full_url.lower()
+        if any(k in lower for k in ["m3u8", "mpd", "stream", "player", "live", "hls", "manifest"]):
+            if full_url not in seen_interesting:
+                seen_interesting.add(full_url)
+                interesting_requests.append(full_url)
         if full_url not in seen and looks_like_stream(full_url):
             seen.add(full_url)
             captured_urls.append(full_url)
@@ -72,7 +79,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
     except Exception as e:
         page.remove_listener("request", handle_request)
         page.remove_listener("response", handle_response)
-        return None, None, captured_urls, f"goto_error: {e}"
+        return None, source_url, captured_urls, f"goto_error: {e}", {}
 
     play_selectors = [
         "button[aria-label*='play' i]",
@@ -95,11 +102,18 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
             break
         page.wait_for_timeout(1000)
 
+    dom_info = {}
     try:
-        dom_candidates = page.evaluate(
+        eval_res = page.evaluate(
             """() => {
                 const found = [];
-                document.querySelectorAll('video, source, iframe').forEach(el => {
+                const iframes = [];
+                document.querySelectorAll('iframe').forEach(el => {
+                    const src = el.getAttribute('src') || el.src || '';
+                    if (src) iframes.push(src);
+                    if (el.src) found.push(el.src);
+                });
+                document.querySelectorAll('video, source').forEach(el => {
                     if (el.src) found.push(el.src);
                     if (el.currentSrc) found.push(el.currentSrc);
                     const dataSrc = el.getAttribute('data-src') || el.getAttribute('data-url');
@@ -107,11 +121,25 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
                 });
                 const html = document.documentElement.innerHTML || '';
                 const matches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.m3u8[^"'\\s<>]*/gi) || [];
-                return found.concat(matches);
+                return {
+                    candidates: found.concat(matches),
+                    title: document.title || '',
+                    video_count: document.querySelectorAll('video').length,
+                    iframe_count: document.querySelectorAll('iframe').length,
+                    iframes: iframes.slice(0, 5)
+                };
             }"""
         )
-        for item in dom_candidates or []:
-            record_url(item)
+        if isinstance(eval_res, dict):
+            for item in eval_res.get("candidates") or []:
+                record_url(item)
+            dom_info = {
+                "title": eval_res.get("title", ""),
+                "video_count": eval_res.get("video_count", 0),
+                "iframe_count": eval_res.get("iframe_count", 0),
+                "iframes": eval_res.get("iframes", []),
+                "interesting_sample": interesting_requests[:8],
+            }
     except Exception:
         pass
 
@@ -124,7 +152,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
     best_url = m3u8_list[0] if m3u8_list else (captured_urls[0] if captured_urls else None)
 
     status = "ok" if best_url else "no_stream_found"
-    return best_url, final_page_url, captured_urls, status
+    return best_url, final_page_url, captured_urls, status, dom_info
 
 
 def main():
@@ -164,7 +192,7 @@ def main():
                 continue
 
             print(f"[IPTV] Extracting: {name} ({url})")
-            stream_url, final_page_url, all_found, status = extract_stream_from_page(
+            stream_url, final_page_url, all_found, status, debug_info = extract_stream_from_page(
                 page, url, wait_seconds=12
             )
 
@@ -185,7 +213,12 @@ def main():
                 "status": status,
                 "updated_at": now_iso,
             }
-            print(f"   -> status={status}, stream_url={stream_url}, referer={final_referer}")
+            print(
+                f"   -> status={status}, page_url={final_page_url}, "
+                f"stream_url={stream_url}, referer={final_referer}"
+            )
+            if status != "ok" and debug_info:
+                print(f"   -> debug={json.dumps(debug_info, ensure_ascii=False)}")
 
         browser.close()
 
