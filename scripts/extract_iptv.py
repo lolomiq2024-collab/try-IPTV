@@ -1,7 +1,7 @@
 import json
 import os
 from datetime import datetime, timezone
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, unquote, urljoin, urlparse
 from playwright.sync_api import sync_playwright
 
 SOURCES_FILE = "channels/iptv_sources.json"
@@ -12,6 +12,15 @@ def looks_like_stream(url: str) -> bool:
     if not url:
         return False
     lower = url.lower()
+
+    # فحص الروابط التي تمرر رابط بث داخل معامل url= (مثل بروكسي workers.dev)
+    parsed = urlparse(url)
+    qs = parse_qs(parsed.query)
+    if "url" in qs and qs["url"]:
+        inner = unquote(qs["url"][0]).lower()
+        if any(ext in inner for ext in [".m3u8", ".mpd", ".ts", "/live/"]):
+            return True
+
     if any(ext in lower for ext in [".m3u8", ".mpd"]):
         return True
     if any(key in lower for key in ["playlist.m3u8", "chunklist", "manifest", "live"]) and (
@@ -53,6 +62,28 @@ def is_challenge_title(title: str | None) -> bool:
     return "just a moment" in t or "attention required" in t or "checking your browser" in t
 
 
+def pick_best_stream(captured_urls: list[str]) -> str | None:
+    if not captured_urls:
+        return None
+    m3u8_list = [u for u in captured_urls if ".m3u8" in u.lower()]
+    pool = m3u8_list if m3u8_list else captured_urls
+
+    def score(u: str) -> int:
+        parsed = urlparse(u)
+        s = 0
+        if ".m3u8" in u.lower():
+            s += 10
+        if parsed.port in (None, 80, 443):
+            s += 8
+        else:
+            s -= 10
+        if "workers.dev" in parsed.netloc.lower() and "url=" in u.lower():
+            s += 4
+        return s
+
+    return sorted(pool, key=score, reverse=True)[0]
+
+
 def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
     captured_urls = []
     interesting_requests = []
@@ -88,7 +119,6 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
         page.remove_listener("response", handle_response)
         return None, source_url, captured_urls, f"goto_error: {e}", {}
 
-    # إذا ظهرت شاشة تحقق مثل "Just a moment..." ننتظر حتى 22 ثانية لعبورها
     max_challenge_wait = 22
     for _ in range(max_challenge_wait):
         try:
@@ -101,7 +131,6 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
             break
         page.wait_for_timeout(1000)
 
-    # محاولة النقر على أزرار التشغيل الشائعة لتحفيز المشغّل
     play_selectors = [
         "button[aria-label*='play' i]",
         ".vjs-big-play-button",
@@ -159,6 +188,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
                 "video_count": eval_res.get("video_count", 0),
                 "iframe_count": eval_res.get("iframe_count", 0),
                 "iframes": eval_res.get("iframes", []),
+                "captured_urls": captured_urls,
                 "interesting_sample": interesting_requests[:8],
             }
     except Exception:
@@ -169,9 +199,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
     page.remove_listener("request", handle_request)
     page.remove_listener("response", handle_response)
 
-    m3u8_list = [u for u in captured_urls if ".m3u8" in u.lower()]
-    best_url = m3u8_list[0] if m3u8_list else (captured_urls[0] if captured_urls else None)
-
+    best_url = pick_best_stream(captured_urls)
     status = "ok" if best_url else "no_stream_found"
     return best_url, final_page_url, captured_urls, status, dom_info
 
@@ -238,7 +266,7 @@ def main():
                 f"   -> status={status}, page_url={final_page_url}, "
                 f"stream_url={stream_url}, referer={final_referer}"
             )
-            if status != "ok" and debug_info:
+            if debug_info:
                 print(f"   -> debug={json.dumps(debug_info, ensure_ascii=False)}")
 
         browser.close()
