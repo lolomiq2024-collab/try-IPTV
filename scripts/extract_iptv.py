@@ -6,21 +6,31 @@ from playwright.sync_api import sync_playwright
 
 SOURCES_FILE = "channels/iptv_sources.json"
 OUTPUT_FILE = "channels/iptv_links.json"
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/124.0.0.0 Safari/537.36"
+)
+
+
+def is_proxy_stream_url(url: str) -> bool:
+    if not url:
+        return False
+    parsed = urlparse(url)
+    qs = parse_qs(parsed.query)
+    if "url" in qs and qs["url"]:
+        inner = unquote(qs["url"][0]).lower()
+        return any(ext in inner for ext in [".m3u8", ".mpd", ".ts", "/live/"])
+    return False
 
 
 def looks_like_stream(url: str) -> bool:
     if not url:
         return False
+    if is_proxy_stream_url(url):
+        return True
+
     lower = url.lower()
-
-    # فحص الروابط التي تمرر رابط بث داخل معامل url= (مثل بروكسي workers.dev)
-    parsed = urlparse(url)
-    qs = parse_qs(parsed.query)
-    if "url" in qs and qs["url"]:
-        inner = unquote(qs["url"][0]).lower()
-        if any(ext in inner for ext in [".m3u8", ".mpd", ".ts", "/live/"]):
-            return True
-
     if any(ext in lower for ext in [".m3u8", ".mpd"]):
         return True
     if any(key in lower for key in ["playlist.m3u8", "chunklist", "manifest", "live"]) and (
@@ -65,20 +75,21 @@ def is_challenge_title(title: str | None) -> bool:
 def pick_best_stream(captured_urls: list[str]) -> str | None:
     if not captured_urls:
         return None
-    m3u8_list = [u for u in captured_urls if ".m3u8" in u.lower()]
-    pool = m3u8_list if m3u8_list else captured_urls
+
+    proxy_urls = [u for u in captured_urls if is_proxy_stream_url(u)]
+    pool = proxy_urls if proxy_urls else captured_urls
 
     def score(u: str) -> int:
         parsed = urlparse(u)
         s = 0
+        if is_proxy_stream_url(u):
+            s += 25
         if ".m3u8" in u.lower():
             s += 10
         if parsed.port in (None, 80, 443):
             s += 8
         else:
-            s -= 10
-        if "workers.dev" in parsed.netloc.lower() and "url=" in u.lower():
-            s += 4
+            s -= 12
         return s
 
     return sorted(pool, key=score, reverse=True)[0]
@@ -95,7 +106,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
             return
         full_url = urljoin(source_url, candidate.strip())
         lower = full_url.lower()
-        if any(k in lower for k in ["m3u8", "mpd", "stream", "player", "live", "hls", "manifest"]):
+        if any(k in lower for k in ["m3u8", "mpd", "stream", "player", "live", "hls", "manifest", "workers.dev"]):
             if full_url not in seen_interesting:
                 seen_interesting.add(full_url)
                 interesting_requests.append(full_url)
@@ -148,7 +159,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
 
     steps = max(1, wait_seconds)
     for _ in range(steps):
-        if captured_urls:
+        if len(captured_urls) >= 2 and any(is_proxy_stream_url(u) for u in captured_urls):
             break
         page.wait_for_timeout(1000)
 
@@ -224,13 +235,7 @@ def main():
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/124.0.0.0 Safari/537.36"
-            )
-        )
+        context = browser.new_context(user_agent=DEFAULT_USER_AGENT)
         page = context.new_page()
 
         for item in sources:
@@ -249,6 +254,7 @@ def main():
             final_stream = stream_url or prev.get("stream_url")
             current_referer = build_referer(url, final_page_url) if stream_url else None
             final_referer = current_referer or (prev.get("referer") if final_stream else None)
+            final_ua = DEFAULT_USER_AGENT if final_stream else None
 
             results[ch_id] = {
                 "id": ch_id,
@@ -257,6 +263,7 @@ def main():
                 "page_url": final_page_url,
                 "stream_url": final_stream,
                 "referer": final_referer,
+                "user_agent": final_ua,
                 "last_extracted_stream": stream_url,
                 "candidates_count": len(all_found),
                 "status": status,
