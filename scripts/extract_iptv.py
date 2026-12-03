@@ -1,8 +1,7 @@
 import json
 import os
-import re
 from datetime import datetime, timezone
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 from playwright.sync_api import sync_playwright
 
 SOURCES_FILE = "channels/iptv_sources.json"
@@ -18,14 +17,33 @@ def looks_like_stream(url: str) -> bool:
     if any(key in lower for key in ["playlist.m3u8", "chunklist", "manifest", "live"]) and (
         "http://" in lower or "https://" in lower
     ):
-        # استبعاد الصور والخطوط والملفات الثابتة الواضحة
         if any(
             lower.endswith(bad) or f"{bad}?" in lower
-            for bad in [".js", ".css", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".woff", ".woff2", ".ttf"]
+            for bad in [
+                ".js",
+                ".css",
+                ".png",
+                ".jpg",
+                ".jpeg",
+                ".gif",
+                ".svg",
+                ".ico",
+                ".woff",
+                ".woff2",
+                ".ttf",
+            ]
         ):
             return False
         return "m3u8" in lower or "mpd" in lower or "/live/" in lower
     return False
+
+
+def build_referer(source_url: str, final_page_url: str | None) -> str:
+    target = final_page_url or source_url
+    parsed = urlparse(target)
+    if parsed.scheme and parsed.netloc:
+        return f"{parsed.scheme}://{parsed.netloc}/"
+    return source_url
 
 
 def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
@@ -52,9 +70,10 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
     try:
         page.goto(source_url, wait_until="domcontentloaded", timeout=30000)
     except Exception as e:
-        return None, captured_urls, f"goto_error: {e}"
+        page.remove_listener("request", handle_request)
+        page.remove_listener("response", handle_response)
+        return None, None, captured_urls, f"goto_error: {e}"
 
-    # محاولة النقر على أزرار التشغيل الشائعة إن وُجدت لتحفيز المشغّل
     play_selectors = [
         "button[aria-label*='play' i]",
         ".vjs-big-play-button",
@@ -70,14 +89,12 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
         except Exception:
             pass
 
-    # انتظار التقاط طلبات البث في الشبكة
     steps = max(1, wait_seconds)
     for _ in range(steps):
         if captured_urls:
             break
         page.wait_for_timeout(1000)
 
-    # فحص عناصر <video> و<source> و<iframe> والبحث النصي عن روابط m3u8
     try:
         dom_candidates = page.evaluate(
             """() => {
@@ -98,15 +115,16 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
     except Exception:
         pass
 
+    final_page_url = page.url or source_url
+
     page.remove_listener("request", handle_request)
     page.remove_listener("response", handle_response)
 
-    # تفضيل روابط .m3u8 الصريحة إن وجدت
     m3u8_list = [u for u in captured_urls if ".m3u8" in u.lower()]
     best_url = m3u8_list[0] if m3u8_list else (captured_urls[0] if captured_urls else None)
 
     status = "ok" if best_url else "no_stream_found"
-    return best_url, captured_urls, status
+    return best_url, final_page_url, captured_urls, status
 
 
 def main():
@@ -146,22 +164,28 @@ def main():
                 continue
 
             print(f"[IPTV] Extracting: {name} ({url})")
-            stream_url, all_found, status = extract_stream_from_page(page, url, wait_seconds=12)
+            stream_url, final_page_url, all_found, status = extract_stream_from_page(
+                page, url, wait_seconds=12
+            )
 
             prev = results.get(ch_id, {})
             final_stream = stream_url or prev.get("stream_url")
+            current_referer = build_referer(url, final_page_url) if stream_url else None
+            final_referer = current_referer or (prev.get("referer") if final_stream else None)
 
             results[ch_id] = {
                 "id": ch_id,
                 "name": name,
                 "source_url": url,
+                "page_url": final_page_url,
                 "stream_url": final_stream,
+                "referer": final_referer,
                 "last_extracted_stream": stream_url,
                 "candidates_count": len(all_found),
                 "status": status,
                 "updated_at": now_iso,
             }
-            print(f"   -> status={status}, stream_url={stream_url}")
+            print(f"   -> status={status}, stream_url={stream_url}, referer={final_referer}")
 
         browser.close()
 
