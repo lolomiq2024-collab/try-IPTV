@@ -1,48 +1,23 @@
 import json
 import os
-from urllib.parse import quote, unquote, urlsplit, urlunsplit
+from urllib.parse import unquote, urlsplit
 
 INPUT_FILE = "channels/iptv_links.json"
 OUTPUT_M3U = "channels/iptv.m3u"
 
 
-def normalize_ts_to_m3u8_if_possible(stream_url: str) -> str:
-    """
-    إذا كان الرابط يشير إلى مقطع .ts داخل مسار tracks-v1a1/.../YYYY/MM/DD/HH/MM/SS-xxxx.ts
-    يحاول تحويله إلى mono.ts.m3u8 سواء كان رابطاً مباشراً أو ممرراً عبر ?url=
-    """
+def is_raw_ts_segment(stream_url: str) -> bool:
+    """يتحقق مما إذا كان الرابط يشير إلى مقطع .ts خام مؤقت"""
     if not stream_url:
-        return stream_url
+        return False
 
-    parsed = urlsplit(stream_url)
-    # إذا كان البث ممرراً عبر باراميتر ?url=
-    if "url=" in parsed.query:
-        parts = parsed.query.split("url=", 1)
-        prefix = parts[0] + "url="
-        raw_target = unquote(parts[1].split("&", 1)[0])
-        rest_query = "&" + parts[1].split("&", 1)[1] if "&" in parts[1] else ""
+    target = stream_url
+    if "url=" in stream_url:
+        raw_part = stream_url.split("url=", 1)[1].split("&", 1)[0]
+        target = unquote(raw_part)
 
-        fixed_target = _replace_ts_segment_with_m3u8(raw_target)
-        if fixed_target != raw_target:
-            new_query = prefix + quote(fixed_target, safe="") + rest_query
-            return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, new_query, parsed.fragment))
-
-    return _replace_ts_segment_with_m3u8(stream_url)
-
-
-def _replace_ts_segment_with_m3u8(url: str) -> str:
-    low = url.lower().split("?", 1)[0]
-    if low.endswith(".ts") and "/tracks-" in low:
-        base_part = url.split("?", 1)[0]
-        # استبدال المقطع الزمني الأخير بـ mono.ts.m3u8
-        idx = base_part.rfind("/tracks-")
-        if idx != -1:
-            after_tracks = base_part[idx + 1 :]
-            slash_pos = after_tracks.find("/")
-            if slash_pos != -1:
-                tracks_dir = after_tracks[:slash_pos]
-                return f"{base_part[:idx + 1]}{tracks_dir}/mono.ts.m3u8"
-    return url
+    path = urlsplit(target).path.lower()
+    return path.endswith(".ts")
 
 
 def main():
@@ -75,15 +50,7 @@ def main():
         if not stream_url:
             continue
 
-        stream_url = normalize_ts_to_m3u8_if_possible(stream_url)
-
-        # تجاهل الروابط التي تبقى منتهية بـ .ts لأنها مقاطع زمنية قصيرة
-        clean_url_path = urlsplit(stream_url).path.lower()
-        if "url=" in stream_url:
-            inner = unquote(stream_url.split("url=", 1)[1].split("&", 1)[0])
-            clean_url_path = urlsplit(inner).path.lower()
-
-        if clean_url_path.endswith(".ts"):
+        if is_raw_ts_segment(stream_url):
             skipped_ts += 1
             continue
 
