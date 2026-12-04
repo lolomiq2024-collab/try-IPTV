@@ -23,7 +23,7 @@
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "roya_live": {
     "id": "roya_live",
@@ -43,13 +43,13 @@
     "name": "Al Mamlaka Live TV",
     "source_url": "https://almamlakatv.com/ar/live",
     "page_url": "https://almamlakatv.com/ar/live",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http%3A%2F%2Fdzfwdsyttejhrryw4t.freedynamicdns.net%2Flive%2Far%2Fqa%2Falkass%2Falkass_1%2Ftracks-v1a1%2F2026%2F12%2F04%2F07%2F58%2F10-10000.ts",
+    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http%3A%2F%2Fdzfwdsyttejhrryw4t.freedynamicdns.net%2Flive%2Far%2Fqa%2Falkass%2Falkass_1%2Ftracks-v1a1%2F2026%2F12%2F04%2F09%2F08%2F20-10000.ts",
     "referer": "https://almamlakatv.com/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http%3A%2F%2Fdzfwdsyttejhrryw4t.freedynamicdns.net%2Flive%2Far%2Fqa%2Falkass%2Falkass_1%2Ftracks-v1a1%2F2026%2F12%2F04%2F07%2F58%2F10-10000.ts",
-    "candidates_count": 7,
+    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http%3A%2F%2Fdzfwdsyttejhrryw4t.freedynamicdns.net%2Flive%2Far%2Fqa%2Falkass%2Falkass_1%2Ftracks-v1a1%2F2026%2F12%2F04%2F09%2F08%2F20-10000.ts",
+    "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "alwan_ch2_s1": {
     "id": "alwan_ch2_s1",
@@ -62,7 +62,7 @@
     "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "alwan_ch3_s1": {
     "id": "alwan_ch3_s1",
@@ -75,7 +75,7 @@
     "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_3_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "alwan_ch4_s1": {
     "id": "alwan_ch4_s1",
@@ -88,7 +88,7 @@
     "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_4_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "alwan_ch5_s1": {
     "id": "alwan_ch5_s1",
@@ -101,7 +101,7 @@
     "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_5_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "alwan_ch6_s1": {
     "id": "alwan_ch6_s1",
@@ -114,7 +114,7 @@
     "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_6_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "alwan_ch7_s1": {
     "id": "alwan_ch7_s1",
@@ -127,7 +127,7 @@
     "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_7_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "alwan_ch8_s1": {
     "id": "alwan_ch8_s1",
@@ -140,7 +140,7 @@
     "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_9_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "alwan_ch21_s1": {
     "id": "alwan_ch21_s1",
@@ -153,7 +153,7 @@
     "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/alkass/alkass_1/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   },
   "alwan_ch22_s1": {
     "id": "alwan_ch22_s1",
@@ -166,6 +166,6 @@
     "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/alkass/alkass_1/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-04T07:58:16.117550+00:00"
+    "updated_at": "2026-12-04T09:08:24.465080+00:00"
   }
 }
