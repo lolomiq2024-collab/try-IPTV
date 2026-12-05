@@ -79,7 +79,6 @@ def score_stream(url: str, channel_num: str | None = None, index: int = 0, total
     inner_lower = unquote(qs["url"][0]).lower() if ("url" in qs and qs["url"]) else lower
     s = 0
 
-    # وزن معتدل للبروكسي حتى لا يطغى تلقائياً على الروابط المباشرة أو الأحدث للقناة
     if is_proxy_stream_url(url):
         s += 5
     if ".m3u8" in inner_lower or "playlist.m3u8" in inner_lower:
@@ -106,7 +105,6 @@ def score_stream(url: str, channel_num: str | None = None, index: int = 0, total
         if any(p in lower or p in inner_lower for p in patterns):
             s += 30
 
-    # تفضيل الروابط الأحدث عند تساوي الدرجات لتجنب البث الافتراضي المبكر
     if total > 1:
         s += int((index / (total - 1)) * 6)
 
@@ -177,8 +175,9 @@ def collect_frame_urls(frame, record_url):
             for b64_item in res.get("b64") or []:
                 try:
                     decoded = base64.b64decode(b64_item + "==").decode("utf-8", errors="ignore")
-                    for u in re.findall(r"https?://[^\s"'<>]+", decoded):
-                        record_url(u)
+                    for u in re.findall(r"https?://[^\s<>]+", decoded):
+                        clean_u = u.strip(chr(34) + chr(39))
+                        record_url(clean_u)
                 except Exception:
                     pass
             return res
@@ -275,104 +274,4 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
                     all_iframes.append(full_ifr)
 
     frame_urls_list = []
-    for f in page.frames:
-        if f.url and f.url != "about:blank" and f.url not in frame_urls_list:
-            frame_urls_list.append(f.url)
-
-    dom_info = {
-        "title": page_title,
-        "video_count": total_videos,
-        "iframe_count": total_iframes,
-        "iframes": all_iframes[:8],
-        "loaded_frames": frame_urls_list[:8],
-        "captured_urls": captured_urls,
-        "interesting_sample": interesting_requests[:10],
-    }
-
-    final_page_url = page.url or source_url
-    page.remove_listener("request", on_request)
-    page.remove_listener("response", on_response)
-
-    best_url = pick_best_stream(captured_urls, source_url)
-    status = "ok" if best_url else "no_stream_found"
-    return best_url, final_page_url, captured_urls, status, dom_info
-
-
-def main():
-    if not os.path.exists(SOURCES_FILE):
-        raise FileNotFoundError(f"لم يتم العثور على {SOURCES_FILE}")
-
-    with open(SOURCES_FILE, "r", encoding="utf-8") as f:
-        sources = json.load(f)
-
-    now_iso = datetime.now(timezone.utc).isoformat()
-    results = {}
-
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"]
-        )
-
-        for item in sources:
-            ch_id = item.get("id") or item.get("name") or item.get("url")
-            name = item.get("name", ch_id)
-            url = item.get("url")
-            if not url:
-                continue
-
-            print(f"[IPTV] Extracting: {name} ({url})")
-            context = browser.new_context(
-                user_agent=DEFAULT_USER_AGENT,
-                viewport={"width": 1280, "height": 720},
-                ignore_https_errors=True,
-            )
-            page = context.new_page()
-            try:
-                stream_url, final_page_url, all_found, status, debug_info = extract_stream_from_page(
-                    page, url, wait_seconds=15
-                )
-            finally:
-                try:
-                    page.close()
-                    context.close()
-                except Exception:
-                    pass
-
-            current_referer = build_referer(url, final_page_url) if stream_url else None
-            final_ua = DEFAULT_USER_AGENT if stream_url else None
-
-            results[ch_id] = {
-                "id": ch_id,
-                "name": name,
-                "source_url": url,
-                "page_url": final_page_url,
-                "stream_url": stream_url,
-                "referer": current_referer,
-                "user_agent": final_ua,
-                "last_extracted_stream": stream_url,
-                "candidates_count": len(all_found),
-                "status": status,
-                "updated_at": now_iso,
-            }
-            print(f"   -> status={status} | stream_url={stream_url}")
-            if debug_info:
-                print(
-                    f"   -> title={debug_info.get('title')} | "
-                    f"iframes={debug_info.get('iframes')} | "
-                    f"loaded_frames={debug_info.get('loaded_frames')} | "
-                    f"captured={debug_info.get('captured_urls')} | "
-                    f"interesting={debug_info.get('interesting_sample')}"
-                )
-
-        browser.close()
-
-    os.makedirs(os.path.dirname(OUTPUT_FILE) or ".", exist_ok=True)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(results, f, ensure_ascii=False, indent=2)
-
-    print(f"[IPTV] Saved results to {OUTPUT_FILE}")
-
-
-if __name__ == "__main__":
-    main()
+    for f in page.frames
