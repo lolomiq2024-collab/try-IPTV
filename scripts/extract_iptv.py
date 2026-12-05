@@ -72,15 +72,16 @@ def extract_channel_num(source_url: str) -> str | None:
     return m.group(1) if m else None
 
 
-def score_stream(url: str, channel_num: str | None = None) -> int:
+def score_stream(url: str, channel_num: str | None = None, index: int = 0, total: int = 1) -> int:
     parsed = urlparse(url)
     lower = url.lower()
     qs = parse_qs(parsed.query)
     inner_lower = unquote(qs["url"][0]).lower() if ("url" in qs and qs["url"]) else lower
     s = 0
 
+    # وزن معتدل للبروكسي حتى لا يطغى تلقائياً على الروابط المباشرة أو الأحدث للقناة
     if is_proxy_stream_url(url):
-        s += 25
+        s += 5
     if ".m3u8" in inner_lower or "playlist.m3u8" in inner_lower:
         s += 15
     elif ".mpd" in inner_lower or "manifest" in inner_lower:
@@ -105,6 +106,10 @@ def score_stream(url: str, channel_num: str | None = None) -> int:
         if any(p in lower or p in inner_lower for p in patterns):
             s += 30
 
+    # تفضيل الروابط الأحدث عند تساوي الدرجات لتجنب البث الافتراضي المبكر
+    if total > 1:
+        s += int((index / (total - 1)) * 6)
+
     if any(w in inner_lower for w in ["default", "fallback", "promo", "preroll", "ads"]):
         s -= 15
 
@@ -115,7 +120,12 @@ def pick_best_stream(captured_urls: list[str], source_url: str) -> str | None:
     if not captured_urls:
         return None
     ch_num = extract_channel_num(source_url)
-    return sorted(captured_urls, key=lambda u: score_stream(u, ch_num), reverse=True)[0]
+    total = len(captured_urls)
+    scored = [
+        (score_stream(u, ch_num, idx, total), idx, u)
+        for idx, u in enumerate(captured_urls)
+    ]
+    return sorted(scored, key=lambda item: (item[0], item[1]), reverse=True)[0][2]
 
 
 def collect_frame_urls(frame, record_url):
@@ -144,10 +154,10 @@ def collect_frame_urls(frame, record_url):
                     }
                 });
                 const html = document.documentElement.innerHTML || '';
-                const m3u8Matches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.m3u8[^"'\\s<>]*/gi) || [];
-                const mpdMatches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.mpd[^"'\\s<>]*/gi) || [];
+                const m3u8Matches = html.match(/https?:\/\/[^"'\s<>]+\.m3u8[^"'\s<>]*/gi) || [];
+                const mpdMatches = html.match(/https?:\/\/[^"'\s<>]+\.mpd[^"'\s<>]*/gi) || [];
                 const atobMatches = [];
-                const b64Regex = /(?:atob\\s*\\(\\s*["']([A-Za-z0-9+/=]{16,})["']\\s*\\))/gi;
+                const b64Regex = /(?:atob\s*\(\s*["']([A-Za-z0-9+/=]{16,})["']\s*\))/gi;
                 let m;
                 while ((m = b64Regex.exec(html)) !== null) {
                     atobMatches.push(m[1]);
@@ -167,7 +177,7 @@ def collect_frame_urls(frame, record_url):
             for b64_item in res.get("b64") or []:
                 try:
                     decoded = base64.b64decode(b64_item + "==").decode("utf-8", errors="ignore")
-                    for u in re.findall(r"https?://[^\s\"'<>]+", decoded):
+                    for u in re.findall(r"https?://[^\s"'<>]+", decoded):
                         record_url(u)
                 except Exception:
                     pass
@@ -240,7 +250,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
                 pass
 
     for _ in range(wait_seconds):
-        if len(captured_urls) >= 2 and any(".m3u8" in u.lower() or ".mpd" in u.lower() for u in captured_urls):
+        if len(captured_urls) >= 3 and any(".m3u8" in u.lower() or ".mpd" in u.lower() for u in captured_urls):
             page.wait_for_timeout(1500)
             break
         page.wait_for_timeout(1000)
