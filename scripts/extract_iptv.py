@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from datetime import datetime, timezone
 from urllib.parse import parse_qs, unquote, urljoin, urlparse
 from playwright.sync_api import sync_playwright
@@ -33,7 +34,7 @@ def looks_like_stream(url: str) -> bool:
     lower = url.lower()
     bad_exts = (
         ".js", ".css", ".png", ".jpg", ".jpeg", ".gif",
-        ".svg", ".ico", ".woff", ".woff2", ".ttf", ".webp"
+        ".svg", ".ico", ".woff", ".woff2", ".ttf", ".webp", ".mp4", ".m4s"
     )
     if any(lower.endswith(ext) or f"{ext}?" in lower for ext in bad_exts):
         return False
@@ -62,18 +63,28 @@ def is_challenge_title(title: str | None) -> bool:
     return any(k in t for k in ["just a moment", "attention required", "checking your browser", "ddos-guard"])
 
 
+def extract_channel_num(source_url: str) -> str | None:
+    qs = parse_qs(urlparse(source_url).query)
+    if "channel" in qs and qs["channel"]:
+        return str(qs["channel"][0]).strip()
+    m = re.search(r"(?:channel|ch)[=_-]?(\d+)", source_url, flags=re.IGNORECASE)
+    return m.group(1) if m else None
+
+
 def score_stream(url: str, channel_num: str | None = None) -> int:
     parsed = urlparse(url)
     lower = url.lower()
+    qs = parse_qs(parsed.query)
+    inner_lower = unquote(qs["url"][0]).lower() if ("url" in qs and qs["url"]) else lower
     s = 0
 
     if is_proxy_stream_url(url):
         s += 25
-    if ".m3u8" in lower or "playlist.m3u8" in lower:
+    if ".m3u8" in inner_lower or "playlist.m3u8" in inner_lower:
         s += 15
-    elif ".mpd" in lower or "manifest" in lower:
+    elif ".mpd" in inner_lower or "manifest" in inner_lower:
         s += 12
-    if ".ts" in lower and ".m3u8" not in lower:
+    if ".ts" in inner_lower and ".m3u8" not in inner_lower:
         s -= 10
     if parsed.port in (None, 80, 443):
         s += 8
@@ -81,10 +92,19 @@ def score_stream(url: str, channel_num: str | None = None) -> int:
         s -= 10
 
     if channel_num:
-        if f"channel={channel_num}" in lower or f"/ch{channel_num}" in lower or f"_{channel_num}" in lower:
-            s += 20
+        patterns = [
+            f"channel={channel_num}",
+            f"ch={channel_num}",
+            f"/ch{channel_num}",
+            f"ch{channel_num}",
+            f"_{channel_num}",
+            f"-{channel_num}",
+            f"/{channel_num}/",
+        ]
+        if any(p in lower or p in inner_lower for p in patterns):
+            s += 30
 
-    if any(w in lower for w in ["default", "fallback", "promo", "preroll", "ads"]):
+    if any(w in inner_lower for w in ["default", "fallback", "promo", "preroll", "ads"]):
         s -= 15
 
     return s
@@ -93,9 +113,68 @@ def score_stream(url: str, channel_num: str | None = None) -> int:
 def pick_best_stream(captured_urls: list[str], source_url: str) -> str | None:
     if not captured_urls:
         return None
-    qs = parse_qs(urlparse(source_url).query)
-    ch_num = qs.get("channel", [None])[0]
+    ch_num = extract_channel_num(source_url)
     return sorted(captured_urls, key=lambda u: score_stream(u, ch_num), reverse=True)[0]
+
+
+def collect_frame_urls(frame, record_url):
+    try:
+        if frame.url and frame.url != "about:blank":
+            record_url(frame.url)
+    except Exception:
+        pass
+
+    try:
+        res = frame.evaluate(
+            """() => {
+                const found = [];
+                const iframes = [];
+                document.querySelectorAll('iframe').forEach(el => {
+                    const src = el.getAttribute('src') || el.getAttribute('data-src') || el.src || '';
+                    if (src) iframes.push(src);
+                    if (src) found.push(src);
+                });
+                document.querySelectorAll('video, source').forEach(el => {
+                    if (el.src) found.push(el.src);
+                    if (el.currentSrc) found.push(el.currentSrc);
+                    for (const attr of ['data-src', 'data-url', 'data-stream', 'data-hls', 'data-player']) {
+                        const v = el.getAttribute(attr);
+                        if (v) found.push(v);
+                    }
+                });
+                const html = document.documentElement.innerHTML || '';
+                const m3u8Matches = html.match(/https?:\/\/[^"'\s<>]+\.m3u8[^"'\s<>]*/gi) || [];
+                const mpdMatches = html.match(/https?:\/\/[^"'\s<>]+\.mpd[^"'\s<>]*/gi) || [];
+                const atobMatches = [];
+                const b64Regex = /(?:atob\s*\(\s*["']([A-Za-z0-9+/=]{16,})["']\s*\))/gi;
+                let m;
+                while ((m = b64Regex.exec(html)) !== null) {
+                    atobMatches.push(m[1]);
+                }
+                return {
+                    candidates: found.concat(m3u8Matches, mpdMatches),
+                    b64: atobMatches.slice(0, 8),
+                    iframes: iframes.slice(0, 8),
+                    video_count: document.querySelectorAll('video').length,
+                    iframe_count: document.querySelectorAll('iframe').length
+                };
+            }"""
+        )
+        if isinstance(res, dict):
+            for item in res.get("candidates") or []:
+                record_url(item)
+            import base64
+            for b64_item in res.get("b64") or []:
+                try:
+                    decoded = base64.b64decode(b64_item + "==").decode("utf-8", errors="ignore")
+                    for u in re.findall(r"https?://[^"'\s<>]+", decoded):
+                        record_url(u)
+                except Exception:
+                    pass
+            return res
+    except Exception:
+        pass
+    return {}
 
 
 def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
@@ -109,7 +188,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
             return
         full_url = urljoin(source_url, candidate.strip())
         lower = full_url.lower()
-        if any(k in lower for k in ["m3u8", "mpd", "stream", "player", "live", "hls", "manifest", "workers.dev"]):
+        if any(k in lower for k in ["m3u8", "mpd", "stream", "player", "live", "hls", "manifest", "workers.dev", "embed", "channel"]):
             if full_url not in seen_interesting:
                 seen_interesting.add(full_url)
                 interesting_requests.append(full_url)
@@ -166,50 +245,39 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
             break
         page.wait_for_timeout(1000)
 
-    dom_info = {}
+    all_iframes = []
+    total_videos = 0
+    total_iframes = 0
+    page_title = ""
     try:
-        eval_res = page.evaluate(
-            """() => {
-                const found = [];
-                const iframes = [];
-                document.querySelectorAll('iframe').forEach(el => {
-                    const src = el.getAttribute('src') || el.src || '';
-                    if (src) iframes.push(src);
-                    if (el.src) found.push(el.src);
-                });
-                document.querySelectorAll('video, source').forEach(el => {
-                    if (el.src) found.push(el.src);
-                    if (el.currentSrc) found.push(el.currentSrc);
-                    for (const attr of ['data-src', 'data-url', 'data-stream', 'data-hls']) {
-                        const v = el.getAttribute(attr);
-                        if (v) found.push(v);
-                    }
-                });
-                const html = document.documentElement.innerHTML || '';
-                const m3u8Matches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.m3u8[^"'\\s<>]*/gi) || [];
-                const mpdMatches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.mpd[^"'\\s<>]*/gi) || [];
-                return {
-                    candidates: found.concat(m3u8Matches, mpdMatches),
-                    title: document.title || '',
-                    video_count: document.querySelectorAll('video').length,
-                    iframe_count: document.querySelectorAll('iframe').length,
-                    iframes: iframes.slice(0, 6)
-                };
-            }"""
-        )
-        if isinstance(eval_res, dict):
-            for item in eval_res.get("candidates") or []:
-                record_url(item)
-            dom_info = {
-                "title": eval_res.get("title", ""),
-                "video_count": eval_res.get("video_count", 0),
-                "iframe_count": eval_res.get("iframe_count", 0),
-                "iframes": eval_res.get("iframes", []),
-                "captured_urls": captured_urls,
-                "interesting_sample": interesting_requests[:8],
-            }
+        page_title = page.title() or ""
     except Exception:
         pass
+
+    for frame in [page.main_frame] + [f for f in page.frames if f != page.main_frame]:
+        info = collect_frame_urls(frame, record_url)
+        if isinstance(info, dict):
+            total_videos += int(info.get("video_count") or 0)
+            total_iframes += int(info.get("iframe_count") or 0)
+            for ifr in info.get("iframes") or []:
+                full_ifr = urljoin(source_url, ifr.strip())
+                if full_ifr not in all_iframes:
+                    all_iframes.append(full_ifr)
+
+    frame_urls_list = []
+    for f in page.frames:
+        if f.url and f.url != "about:blank" and f.url not in frame_urls_list:
+            frame_urls_list.append(f.url)
+
+    dom_info = {
+        "title": page_title,
+        "video_count": total_videos,
+        "iframe_count": total_iframes,
+        "iframes": all_iframes[:8],
+        "loaded_frames": frame_urls_list[:8],
+        "captured_urls": captured_urls,
+        "interesting_sample": interesting_requests[:10],
+    }
 
     final_page_url = page.url or source_url
     page.remove_listener("request", on_request)
@@ -279,7 +347,13 @@ def main():
             }
             print(f"   -> status={status} | stream_url={stream_url}")
             if debug_info:
-                print(f"   -> captured={debug_info.get('captured_urls')} | interesting={debug_info.get('interesting_sample')}")
+                print(
+                    f"   -> title={debug_info.get('title')} | "
+                    f"iframes={debug_info.get('iframes')} | "
+                    f"loaded_frames={debug_info.get('loaded_frames')} | "
+                    f"captured={debug_info.get('captured_urls')} | "
+                    f"interesting={debug_info.get('interesting_sample')}"
+                )
 
         browser.close()
 
