@@ -66,9 +66,10 @@ def is_challenge_title(title: str | None) -> bool:
 
 def extract_channel_num(source_url: str) -> str | None:
     qs = parse_qs(urlparse(source_url).query)
-    if "channel" in qs and qs["channel"]:
-        return str(qs["channel"][0]).strip()
-    m = re.search(r"(?:channel|ch)[=_-]?(\d+)", source_url, flags=re.IGNORECASE)
+    for key in ("tv", "channel", "ch"):
+        if key in qs and qs[key]:
+            return str(qs[key][0]).strip()
+    m = re.search(r"(?:tv|channel|ch)[=_-]?(\d+)", source_url, flags=re.IGNORECASE)
     return m.group(1) if m else None
 
 
@@ -79,14 +80,18 @@ def score_stream(url: str, channel_num: str | None = None, index: int = 0, total
     inner_lower = unquote(qs["url"][0]).lower() if ("url" in qs and qs["url"]) else lower
     s = 0
 
-    if is_proxy_stream_url(url):
+    is_proxy = is_proxy_stream_url(url)
+    if is_proxy:
         s += 14
+
     if ".m3u8" in inner_lower or "playlist.m3u8" in inner_lower:
         s += 15
     elif ".mpd" in inner_lower or "manifest" in inner_lower:
         s += 12
+
     if ".ts" in inner_lower and ".m3u8" not in inner_lower:
-        s -= 10
+        s -= 12
+
     if parsed.port in (None, 80, 443):
         s += 8
     else:
@@ -94,6 +99,7 @@ def score_stream(url: str, channel_num: str | None = None, index: int = 0, total
 
     if channel_num:
         patterns = [
+            f"tv={channel_num}",
             f"channel={channel_num}",
             f"ch={channel_num}",
             f"/ch{channel_num}",
@@ -103,9 +109,19 @@ def score_stream(url: str, channel_num: str | None = None, index: int = 0, total
             f"/{channel_num}/",
             f"sport_{channel_num}",
             f"sport{channel_num}",
+            f"sport-{channel_num}",
+            f"sport_{channel_num}_hd",
+            f"sport {channel_num} hd",
+            f"sport%20{channel_num}%20hd",
         ]
         if any(p in lower or p in inner_lower for p in patterns):
-            s += 30
+            s += 45
+
+    if "bein" in inner_lower and "workers.dev" in lower:
+        s += 15
+
+    if "koflixstreamtv.site" in inner_lower and channel_num:
+        s -= 35
 
     if total > 1:
         s += int((index / (total - 1)) * 8)
@@ -128,39 +144,60 @@ def pick_best_stream(captured_urls: list[str], source_url: str) -> str | None:
     return sorted(scored, key=lambda item: (item[0], item[1]), reverse=True)[0][2]
 
 
-def click_channel_button(page, channel_num: str | None):
-    if not channel_num:
+def click_channel_button(page, channel_name: str | None, channel_num: str | None):
+    if not channel_name and not channel_num:
         return False
 
-    js_click = """(chNum) => {
-        const targetText = String(chNum).trim();
+    js_click = """({ chName, chNum }) => {
+        const targetName = (chName || '').trim().toLowerCase();
+        const targetNum = (chNum || '').trim();
         const candidates = Array.from(document.querySelectorAll('button, a, div, span, li'));
+
+        const matches = [];
         for (const el of candidates) {
             const rect = el.getBoundingClientRect();
             if (!rect || rect.width === 0 || rect.height === 0) continue;
             const text = (el.innerText || el.textContent || '').trim();
+            const textLower = text.toLowerCase();
             const attrs = [
                 el.getAttribute('data-channel') || '',
                 el.getAttribute('data-ch') || '',
+                el.getAttribute('data-tv') || '',
                 el.getAttribute('href') || '',
                 el.getAttribute('onclick') || '',
                 el.id || '',
                 el.className || ''
             ].join(' ');
-            const exactNum = text === targetText || new RegExp('(^|\\s|[^0-9])' + targetText + '($|\\s|[^0-9])').test(text);
-            const attrMatch = new RegExp('(channel|ch)[=_:-]?' + targetText + '\\b', 'i').test(attrs);
-            if ((exactNum || attrMatch) && text.length <= 40) {
-                el.click();
-                return true;
+
+            const nameMatch = targetName && textLower.includes(targetName);
+            const sportNumMatch = targetNum && (
+                new RegExp('alwan\\s*sport\\s*' + targetNum + '\\b', 'i').test(text) ||
+                new RegExp('sport\\s*' + targetNum + '\\b', 'i').test(text) ||
+                new RegExp('(^|\\s|[^0-9])' + targetNum + '($|\\s|[^0-9])').test(text)
+            );
+            const attrMatch = targetNum && new RegExp('(tv|channel|ch)[=_:-]?' + targetNum + '\\b', 'i').test(attrs);
+
+            if ((nameMatch || sportNumMatch || attrMatch) && text.length > 0 && text.length <= 80) {
+                matches.push({ el, area: rect.width * rect.height, nameMatch, sportNumMatch });
             }
         }
-        return false;
+
+        if (!matches.length) return false;
+        matches.sort((a, b) => {
+            const scoreA = (a.nameMatch ? 20 : 0) + (a.sportNumMatch ? 10 : 0) - Math.min(a.area / 10000, 10);
+            const scoreB = (b.nameMatch ? 20 : 0) + (b.sportNumMatch ? 10 : 0) - Math.min(b.area / 10000, 10);
+            return scoreB - scoreA;
+        });
+
+        matches[0].el.scrollIntoView({ block: 'center' });
+        matches[0].el.click();
+        return true;
     }"""
 
     clicked = False
     for frame in [page.main_frame] + [f for f in page.frames if f != page.main_frame]:
         try:
-            if frame.evaluate(js_click, channel_num):
+            if frame.evaluate(js_click, {"chName": channel_name, "chNum": channel_num}):
                 clicked = True
                 break
         except Exception:
@@ -231,7 +268,7 @@ def collect_frame_urls(frame, record_url):
     return {}
 
 
-def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
+def extract_stream_from_page(page, source_url: str, channel_name: str | None = None, wait_seconds: int = 15):
     captured_urls = []
     interesting_requests = []
     seen = set()
@@ -243,7 +280,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
             return
         full_url = urljoin(source_url, candidate.strip())
         lower = full_url.lower()
-        if any(k in lower for k in ["m3u8", "mpd", "stream", "player", "live", "hls", "manifest", "workers.dev", "embed", "channel"]):
+        if any(k in lower for k in ["m3u8", "mpd", "stream", "player", "live", "hls", "manifest", "workers.dev", "embed", "channel", "tv="]):
             if full_url not in seen_interesting:
                 seen_interesting.add(full_url)
                 interesting_requests.append(full_url)
@@ -278,7 +315,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
             break
         page.wait_for_timeout(1000)
 
-    click_channel_button(page, ch_num)
+    click_channel_button(page, channel_name, ch_num)
 
     play_selectors = [
         "button[aria-label*='play' i]",
@@ -377,7 +414,7 @@ def main():
             page = context.new_page()
             try:
                 stream_url, final_page_url, all_found, status, debug_info = extract_stream_from_page(
-                    page, url, wait_seconds=15
+                    page, url, channel_name=name, wait_seconds=15
                 )
             finally:
                 try:
