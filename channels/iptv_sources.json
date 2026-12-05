@@ -53,55 +53,8 @@
     "id": "almamlaka_live",
     "name": "Al Mamlaka Live TV",
     "url": "https://almamlakatv.com/ar/live"
-  },
-  {
-    "id": "thmanyah_1_live",
-    "name": "Thmanyah 1 Live TV",
-    "url": "https://channel.aflam4you.net/thmanyah-1-live-livetv-funding-tv_9311.html"
-  },
-  {
-    "id": "thmanyah_2_live",
-    "name": "Thmanyah 2 Live TV",
-    "url": "https://channel.aflam4you.net/thmanyah-2-live-livetv-funding-tv_4834.html"
-  },
-  {
-    "id": "bein_sports_2_live",
-    "name": "beIN Sports 2 HD Live",
-    "url": "https://channel.aflam4you.net/bein-sports-2-2026-bn2-funding-tv_2.html"
-  },
-  {
-    "id": "mbc_2_live",
-    "name": "MBC 2 Live HD",
-    "url": "https://channel.aflam4you.net/shahid-mbc-2-live-livetv-funding-tv_6.html"
-  },
-  {
-    "id": "mbc_action_live",
-    "name": "MBC Action Live HD",
-    "url": "https://channel.aflam4you.net/shahid-mbc-action-f1-live-funding-tv_500.html"
-  },
-  {
-    "id": "alkass_7_live",
-    "name": "Al Kass 7 Live HD",
-    "url": "https://channel.aflam4you.net/alkass-seven-live-hd-funding-tv_6909.html"
-  },
-  {
-    "id": "roya_tv_1_live",
-    "name": "Roya TV 1 Live",
-    "url": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=royatv1"
-  },
-  {
-    "id": "dmc_drama_live",
-    "name": "DMC Drama Live",
-    "url": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=dmc_drama_tv"
-  },
-  {
-    "id": "on_sport_live",
-    "name": "ON Sport Live",
-    "url": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=on_sport"
-  },
-  {
-    "id": "cbc_drama_live",
-    "name": "CBC Drama 1 Live",
-    "url": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=cbc_drama"
   }
 ]
+```[cite: 1, 2]
+
+إذا أردت، يمكننا في الخطوة التالية ضبط اختيار الرابط في `extract_iptv.py` بحيث لا يطغى رابط `bein_sport_1_hd` عبر `workers.dev` على باقي الروابط الملتقطة في قنوات ألوان[cite: 4, 6, 10].
