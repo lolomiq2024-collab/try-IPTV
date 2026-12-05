@@ -86,6 +86,8 @@ def pick_best_stream(captured_urls: list[str]) -> str | None:
             s += 25
         if ".m3u8" in u.lower():
             s += 10
+        if ".ts" in u.lower() and ".m3u8" not in u.lower():
+            s -= 8
         if parsed.port in (None, 80, 443):
             s += 8
         else:
@@ -159,7 +161,9 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
 
     steps = max(1, wait_seconds)
     for _ in range(steps):
-        if len(captured_urls) >= 2 and any(is_proxy_stream_url(u) for u in captured_urls):
+        if len(captured_urls) >= 3 and any(
+            is_proxy_stream_url(u) and ".m3u8" in u.lower() for u in captured_urls
+        ):
             break
         page.wait_for_timeout(1000)
 
@@ -181,7 +185,7 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 12):
                     if (dataSrc) found.push(dataSrc);
                 });
                 const html = document.documentElement.innerHTML || '';
-                const matches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.m3u8[^"'\\s<>]*/gi) || [];
+                const matches = html.match(/https?:\/\/[^"'\s<>]+\.m3u8[^"'\s<>]*/gi) || [];
                 return {
                     candidates: found.concat(matches),
                     title: document.title || '',
@@ -222,21 +226,11 @@ def main():
     with open(SOURCES_FILE, "r", encoding="utf-8") as f:
         sources = json.load(f)
 
-    existing_output = {}
-    if os.path.exists(OUTPUT_FILE):
-        try:
-            with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
-                existing_output = json.load(f)
-        except Exception:
-            existing_output = {}
-
     now_iso = datetime.now(timezone.utc).isoformat()
-    results = existing_output if isinstance(existing_output, dict) else {}
+    results = {}
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(user_agent=DEFAULT_USER_AGENT)
-        page = context.new_page()
 
         for item in sources:
             ch_id = item.get("id") or item.get("name") or item.get("url")
@@ -246,23 +240,32 @@ def main():
                 continue
 
             print(f"[IPTV] Extracting: {name} ({url})")
-            stream_url, final_page_url, all_found, status, debug_info = extract_stream_from_page(
-                page, url, wait_seconds=12
-            )
+            context = browser.new_context(user_agent=DEFAULT_USER_AGENT)
+            page = context.new_page()
+            try:
+                stream_url, final_page_url, all_found, status, debug_info = extract_stream_from_page(
+                    page, url, wait_seconds=12
+                )
+            finally:
+                try:
+                    page.close()
+                except Exception:
+                    pass
+                try:
+                    context.close()
+                except Exception:
+                    pass
 
-            prev = results.get(ch_id, {})
-            final_stream = stream_url or prev.get("stream_url")
             current_referer = build_referer(url, final_page_url) if stream_url else None
-            final_referer = current_referer or (prev.get("referer") if final_stream else None)
-            final_ua = DEFAULT_USER_AGENT if final_stream else None
+            final_ua = DEFAULT_USER_AGENT if stream_url else None
 
             results[ch_id] = {
                 "id": ch_id,
                 "name": name,
                 "source_url": url,
                 "page_url": final_page_url,
-                "stream_url": final_stream,
-                "referer": final_referer,
+                "stream_url": stream_url,
+                "referer": current_referer,
                 "user_agent": final_ua,
                 "last_extracted_stream": stream_url,
                 "candidates_count": len(all_found),
@@ -271,7 +274,7 @@ def main():
             }
             print(
                 f"   -> status={status}, page_url={final_page_url}, "
-                f"stream_url={stream_url}, referer={final_referer}"
+                f"stream_url={stream_url}, referer={current_referer}"
             )
             if debug_info:
                 print(f"   -> debug={json.dumps(debug_info, ensure_ascii=False)}")
