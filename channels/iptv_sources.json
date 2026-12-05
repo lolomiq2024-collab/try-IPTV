@@ -55,6 +55,3 @@
     "url": "https://almamlakatv.com/ar/live"
   }
 ]
-```[cite: 1, 2]
-
-إذا أردت، يمكننا في الخطوة التالية ضبط اختيار الرابط في `extract_iptv.py` بحيث لا يطغى رابط `bein_sport_1_hd` عبر `workers.dev` على باقي الروابط الملتقطة في قنوات ألوان[cite: 4, 6, 10].
