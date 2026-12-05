@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from urllib.parse import parse_qs, unquote, urljoin, urlparse
 from playwright.sync_api import sync_playwright
 
-SOURCES_FILE = "قنوات.json"  # أو "channels/iptv_sources.json" حسب مسار مشروعك
+SOURCES_FILE = "channels/iptv_sources.json"
 OUTPUT_FILE = "channels/iptv_links.json"
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -80,12 +80,10 @@ def score_stream(url: str, channel_num: str | None = None) -> int:
     else:
         s -= 10
 
-    # تفضيل الرابط الذي يحتوي على رقم القناة إن وُجد (مفيد لقنوات مثل ألوان)
     if channel_num:
         if f"channel={channel_num}" in lower or f"/ch{channel_num}" in lower or f"_{channel_num}" in lower:
             s += 20
 
-    # تقليل أولوية الروابط العامة الواضحة مثل default/fallback/ad
     if any(w in lower for w in ["default", "fallback", "promo", "preroll", "ads"]):
         s -= 15
 
@@ -135,7 +133,6 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
         page.remove_listener("response", on_response)
         return None, source_url, captured_urls, f"goto_error: {e}", {}
 
-    # انتظار تجاوز صفحة التحقق إن وجدت
     for _ in range(25):
         try:
             title = page.title()
@@ -147,7 +144,6 @@ def extract_stream_from_page(page, source_url: str, wait_seconds: int = 15):
             break
         page.wait_for_timeout(1000)
 
-    # محاولة النقر على أزرار التشغيل في الصفحة الرئيسية وداخل الـ frames
     play_selectors = [
         "button[aria-label*='play' i]",
         ".vjs-big-play-button",
