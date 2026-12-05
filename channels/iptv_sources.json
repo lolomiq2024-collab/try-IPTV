@@ -1,53 +1,58 @@
 [
   {
-    "id": "alwan_ch1_s1",
-    "name": "Alwan Channel 1 Server 1",
-    "url": "https://alwanlive.stream/?channel=1&server=1"
+    "id": "alwan_sport_1",
+    "name": "ALWAN SPORT 1",
+    "url": "https://alwanlive.stream/?tv=1&server=1"
   },
   {
-    "id": "alwan_ch2_s1",
-    "name": "Alwan Channel 2 Server 1",
-    "url": "https://alwanlive.stream/?channel=2&server=1"
+    "id": "alwan_sport_2",
+    "name": "ALWAN SPORT 2",
+    "url": "https://alwanlive.stream/?tv=2&server=1"
   },
   {
-    "id": "alwan_ch3_s1",
-    "name": "Alwan Channel 3 Server 1",
-    "url": "https://alwanlive.stream/?channel=3&server=1"
+    "id": "alwan_sport_3",
+    "name": "ALWAN SPORT 3",
+    "url": "https://alwanlive.stream/?tv=3&server=1"
   },
   {
-    "id": "alwan_ch4_s1",
-    "name": "Alwan Channel 4 Server 1",
-    "url": "https://alwanlive.stream/?channel=4&server=1"
+    "id": "alwan_sport_4",
+    "name": "ALWAN SPORT 4",
+    "url": "https://alwanlive.stream/?tv=4&server=1"
   },
   {
-    "id": "alwan_ch5_s1",
-    "name": "Alwan Channel 5 Server 1",
-    "url": "https://alwanlive.stream/?channel=5&server=1"
+    "id": "alwan_sport_5",
+    "name": "ALWAN SPORT 5",
+    "url": "https://alwanlive.stream/?tv=5&server=1"
   },
   {
-    "id": "alwan_ch6_s1",
-    "name": "Alwan Channel 6 Server 1",
-    "url": "https://alwanlive.stream/?channel=6&server=1"
+    "id": "alwan_sport_6",
+    "name": "ALWAN SPORT 6",
+    "url": "https://alwanlive.stream/?tv=6&server=1"
   },
   {
-    "id": "alwan_ch7_s1",
-    "name": "Alwan Channel 7 Server 1",
-    "url": "https://alwanlive.stream/?channel=7&server=1"
+    "id": "alwan_sport_7",
+    "name": "ALWAN SPORT 7",
+    "url": "https://alwanlive.stream/?tv=7&server=1"
   },
   {
-    "id": "alwan_ch8_s1",
-    "name": "Alwan Channel 8 Server 1",
-    "url": "https://alwanlive.stream/?channel=8&server=1"
+    "id": "alwan_sport_8",
+    "name": "ALWAN SPORT 8",
+    "url": "https://alwanlive.stream/?tv=8&server=1"
   },
   {
-    "id": "alwan_ch21_s1",
-    "name": "Alwan Channel 21 Server 1",
-    "url": "https://alwanlive.stream/?channel=21&server=1"
+    "id": "nrt_sport",
+    "name": "NRT SPORT",
+    "url": "https://alwanlive.stream/?tv=2&server=1"
   },
   {
-    "id": "alwan_ch22_s1",
-    "name": "Alwan Channel 22 Server 1",
-    "url": "https://alwanlive.stream/?channel=22&server=1"
+    "id": "id_sport_chaker",
+    "name": "Id sport chaker",
+    "url": "https://alwanlive.stream/?tv=2&server=1"
+  },
+  {
+    "id": "ava_sport",
+    "name": "AVA SPORT",
+    "url": "https://alwanlive.stream/?tv=2&server=1"
   },
   {
     "id": "almamlaka_live",
