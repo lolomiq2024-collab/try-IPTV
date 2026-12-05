@@ -1,37 +1,45 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="alwan_ch2_s1" tvg-name="Alwan Channel 2 Server 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Alwan Channel 2 Server 1
-#EXTVLCOPT:http-referrer=https://alwanlive.stream/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="alwan_ch3_s1" tvg-name="Alwan Channel 3 Server 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Alwan Channel 3 Server 1
+#EXTINF:-1 tvg-id="alwan_sport_1" tvg-name="ALWAN SPORT 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 1
 #EXTVLCOPT:http-referrer=https://alwanlive.stream/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
-#EXTINF:-1 tvg-id="alwan_ch4_s1" tvg-name="Alwan Channel 4 Server 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Alwan Channel 4 Server 1
+#EXTINF:-1 tvg-id="alwan_sport_2" tvg-name="ALWAN SPORT 2" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 2
 #EXTVLCOPT:http-referrer=https://alwanlive.stream/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
-#EXTINF:-1 tvg-id="alwan_ch5_s1" tvg-name="Alwan Channel 5 Server 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Alwan Channel 5 Server 1
-#EXTVLCOPT:http-referrer=https://alwanlive.stream/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_5_hd/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="alwan_ch6_s1" tvg-name="Alwan Channel 6 Server 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Alwan Channel 6 Server 1
-#EXTVLCOPT:http-referrer=https://alwanlive.stream/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_6_hd/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="alwan_ch7_s1" tvg-name="Alwan Channel 7 Server 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Alwan Channel 7 Server 1
-#EXTVLCOPT:http-referrer=https://alwanlive.stream/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_7_hd/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="alwan_ch8_s1" tvg-name="Alwan Channel 8 Server 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Alwan Channel 8 Server 1
+#EXTINF:-1 tvg-id="alwan_sport_3" tvg-name="ALWAN SPORT 3" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 3
 #EXTVLCOPT:http-referrer=https://alwanlive.stream/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
-#EXTINF:-1 tvg-id="alwan_ch21_s1" tvg-name="Alwan Channel 21 Server 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Alwan Channel 21 Server 1
+#EXTINF:-1 tvg-id="alwan_sport_4" tvg-name="ALWAN SPORT 4" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 4
 #EXTVLCOPT:http-referrer=https://alwanlive.stream/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
-#EXTINF:-1 tvg-id="alwan_ch22_s1" tvg-name="Alwan Channel 22 Server 1" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Alwan Channel 22 Server 1
+#EXTINF:-1 tvg-id="alwan_sport_5" tvg-name="ALWAN SPORT 5" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 5
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
+#EXTINF:-1 tvg-id="alwan_sport_6" tvg-name="ALWAN SPORT 6" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 6
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
+#EXTINF:-1 tvg-id="alwan_sport_7" tvg-name="ALWAN SPORT 7" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 7
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
+#EXTINF:-1 tvg-id="alwan_sport_8" tvg-name="ALWAN SPORT 8" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 8
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
+#EXTINF:-1 tvg-id="nrt_sport" tvg-name="NRT SPORT" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",NRT SPORT
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
+#EXTINF:-1 tvg-id="id_sport_chaker" tvg-name="Id sport chaker" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Id sport chaker
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
+#EXTINF:-1 tvg-id="ava_sport" tvg-name="AVA SPORT" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",AVA SPORT
 #EXTVLCOPT:http-referrer=https://alwanlive.stream/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
