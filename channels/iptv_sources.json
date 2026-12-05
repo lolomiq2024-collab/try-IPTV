@@ -40,19 +40,19 @@
     "url": "https://alwanlive.stream/?tv=8&server=1"
   },
   {
-    "id": "nrt_sport",
-    "name": "NRT SPORT",
-    "url": "https://alwanlive.stream/?tv=2&server=1"
+    "id": "alwan_tv_21",
+    "name": "ALWAN TV 21",
+    "url": "https://alwanlive.stream/?tv=21&server=1"
   },
   {
-    "id": "id_sport_chaker",
-    "name": "Id sport chaker",
-    "url": "https://alwanlive.stream/?tv=2&server=1"
+    "id": "alwan_tv_24",
+    "name": "ALWAN TV 24",
+    "url": "https://alwanlive.stream/?tv=24&server=1"
   },
   {
-    "id": "ava_sport",
-    "name": "AVA SPORT",
-    "url": "https://alwanlive.stream/?tv=2&server=1"
+    "id": "alwan_tv_25",
+    "name": "ALWAN TV 25",
+    "url": "https://alwanlive.stream/?tv=25&server=1"
   },
   {
     "id": "almamlaka_live",
