@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -143,10 +144,10 @@ def collect_frame_urls(frame, record_url):
                     }
                 });
                 const html = document.documentElement.innerHTML || '';
-                const m3u8Matches = html.match(/https?:\/\/[^"'\s<>]+\.m3u8[^"'\s<>]*/gi) || [];
-                const mpdMatches = html.match(/https?:\/\/[^"'\s<>]+\.mpd[^"'\s<>]*/gi) || [];
+                const m3u8Matches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.m3u8[^"'\\s<>]*/gi) || [];
+                const mpdMatches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.mpd[^"'\\s<>]*/gi) || [];
                 const atobMatches = [];
-                const b64Regex = /(?:atob\s*\(\s*["']([A-Za-z0-9+/=]{16,})["']\s*\))/gi;
+                const b64Regex = /(?:atob\\s*\\(\\s*["']([A-Za-z0-9+/=]{16,})["']\\s*\\))/gi;
                 let m;
                 while ((m = b64Regex.exec(html)) !== null) {
                     atobMatches.push(m[1]);
@@ -163,11 +164,10 @@ def collect_frame_urls(frame, record_url):
         if isinstance(res, dict):
             for item in res.get("candidates") or []:
                 record_url(item)
-            import base64
             for b64_item in res.get("b64") or []:
                 try:
                     decoded = base64.b64decode(b64_item + "==").decode("utf-8", errors="ignore")
-                    for u in re.findall(r"https?://[^"'\s<>]+", decoded):
+                    for u in re.findall(r"https?://[^\s\"'<>]+", decoded):
                         record_url(u)
                 except Exception:
                     pass
