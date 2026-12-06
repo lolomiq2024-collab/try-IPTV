@@ -10,137 +10,137 @@
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_sport_2": {
     "id": "alwan_sport_2",
     "name": "ALWAN SPORT 2",
     "source_url": "https://alwanlive.stream/?tv=2&server=1",
     "page_url": "https://alwanlive.stream/?tv=2&server=1&live=2",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8",
+    "stream_url": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8",
-    "candidates_count": 6,
+    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8",
+    "candidates_count": 3,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_sport_3": {
     "id": "alwan_sport_3",
     "name": "ALWAN SPORT 3",
     "source_url": "https://alwanlive.stream/?tv=3&server=1",
     "page_url": "https://alwanlive.stream/?tv=3&server=1&live=3",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_3_hd/tracks-v1a1/mono.ts.m3u8",
+    "stream_url": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_3_hd/tracks-v1a1/mono.ts.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_3_hd/tracks-v1a1/mono.ts.m3u8",
-    "candidates_count": 6,
+    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_3_hd/tracks-v1a1/mono.ts.m3u8",
+    "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_sport_4": {
     "id": "alwan_sport_4",
     "name": "ALWAN SPORT 4",
     "source_url": "https://alwanlive.stream/?tv=4&server=1",
     "page_url": "https://alwanlive.stream/?tv=4&server=1&live=4",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_4_hd/tracks-v1a1/mono.ts.m3u8",
+    "stream_url": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_4_hd/tracks-v1a1/mono.ts.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_4_hd/tracks-v1a1/mono.ts.m3u8",
-    "candidates_count": 7,
+    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_4_hd/tracks-v1a1/mono.ts.m3u8",
+    "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_sport_5": {
     "id": "alwan_sport_5",
     "name": "ALWAN SPORT 5",
     "source_url": "https://alwanlive.stream/?tv=5&server=1",
     "page_url": "https://alwanlive.stream/?tv=5&server=1&live=5",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_5_hd/tracks-v1a1/mono.ts.m3u8",
+    "stream_url": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_5_hd/tracks-v1a1/mono.ts.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_5_hd/tracks-v1a1/mono.ts.m3u8",
-    "candidates_count": 6,
+    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_5_hd/tracks-v1a1/mono.ts.m3u8",
+    "candidates_count": 2,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_sport_6": {
     "id": "alwan_sport_6",
     "name": "ALWAN SPORT 6",
     "source_url": "https://alwanlive.stream/?tv=6&server=1",
     "page_url": "https://alwanlive.stream/?tv=6&server=1&live=6",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_6_hd/tracks-v1a1/mono.ts.m3u8",
+    "stream_url": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_6_hd/tracks-v1a1/mono.ts.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_6_hd/tracks-v1a1/mono.ts.m3u8",
+    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_6_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 6,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_sport_7": {
     "id": "alwan_sport_7",
     "name": "ALWAN SPORT 7",
     "source_url": "https://alwanlive.stream/?tv=7&server=1",
     "page_url": "https://alwanlive.stream/?tv=7&server=1&live=7",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
+    "stream_url": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
-    "candidates_count": 3,
+    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
+    "candidates_count": 8,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_sport_8": {
     "id": "alwan_sport_8",
     "name": "ALWAN SPORT 8",
     "source_url": "https://alwanlive.stream/?tv=8&server=1",
     "page_url": "https://alwanlive.stream/?tv=8&server=1&live=8",
-    "stream_url": "https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8",
+    "stream_url": "https://hugh.cdn.rumble.cloud/live/v0xi25uh/live-hls/te7b-tia8/media_lm2s49_82419.ts",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8",
-    "candidates_count": 3,
+    "last_extracted_stream": "https://hugh.cdn.rumble.cloud/live/v0xi25uh/live-hls/te7b-tia8/media_lm2s49_82419.ts",
+    "candidates_count": 7,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_tv_21": {
     "id": "alwan_tv_21",
     "name": "ALWAN TV 21",
     "source_url": "https://alwanlive.stream/?tv=21&server=1",
     "page_url": "https://alwanlive.stream/?tv=21&server=1&live=1",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
+    "stream_url": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
-    "candidates_count": 5,
+    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
+    "candidates_count": 2,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_tv_24": {
     "id": "alwan_tv_24",
     "name": "ALWAN TV 24",
     "source_url": "https://alwanlive.stream/?tv=24&server=1",
     "page_url": "https://alwanlive.stream/?tv=24&server=1&live=1",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
+    "stream_url": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
-    "candidates_count": 5,
+    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
+    "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "alwan_tv_25": {
     "id": "alwan_tv_25",
     "name": "ALWAN TV 25",
     "source_url": "https://alwanlive.stream/?tv=25&server=1",
     "page_url": "https://alwanlive.stream/?tv=25&server=1&live=1",
-    "stream_url": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
+    "stream_url": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://still-mouse-4f73.yusf-dara1000.workers.dev/?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
+    "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   },
   "almamlaka_live": {
     "id": "almamlaka_live",
@@ -151,8 +151,8 @@
     "referer": "https://almamlakatv.com/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "last_extracted_stream": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/chunklist__3.m3u8",
-    "candidates_count": 11,
+    "candidates_count": 10,
     "status": "ok",
-    "updated_at": "2026-12-06T14:32:45.585743+00:00"
+    "updated_at": "2026-12-06T15:26:47.565275+00:00"
   }
 }
