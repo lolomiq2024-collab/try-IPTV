@@ -10,7 +10,7 @@
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_sport_2": {
     "id": "alwan_sport_2",
@@ -23,7 +23,7 @@
     "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 3,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_sport_3": {
     "id": "alwan_sport_3",
@@ -36,7 +36,7 @@
     "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_3_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 3,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_sport_4": {
     "id": "alwan_sport_4",
@@ -49,7 +49,7 @@
     "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_4_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 3,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_sport_5": {
     "id": "alwan_sport_5",
@@ -62,7 +62,7 @@
     "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_5_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 2,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_sport_6": {
     "id": "alwan_sport_6",
@@ -75,7 +75,7 @@
     "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_6_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 3,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_sport_7": {
     "id": "alwan_sport_7",
@@ -88,7 +88,7 @@
     "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 10,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_sport_8": {
     "id": "alwan_sport_8",
@@ -101,7 +101,7 @@
     "last_extracted_stream": "https://hugh.cdn.rumble.cloud/live/v0xi25uh/live-hls/te7b-tia8/media_lm2s49_87739.ts",
     "candidates_count": 11,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_tv_21": {
     "id": "alwan_tv_21",
@@ -114,7 +114,7 @@
     "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 2,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_tv_24": {
     "id": "alwan_tv_24",
@@ -127,7 +127,7 @@
     "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 2,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "alwan_tv_25": {
     "id": "alwan_tv_25",
@@ -140,7 +140,7 @@
     "last_extracted_stream": "https://ameditv.ai.studio/api/proxy?url=http://dzfwdsyttejhrryw4t.freedynamicdns.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8",
     "candidates_count": 2,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   },
   "almamlaka_live": {
     "id": "almamlaka_live",
@@ -151,8 +151,8 @@
     "referer": "https://almamlakatv.com/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "last_extracted_stream": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/chunklist__3.m3u8",
-    "candidates_count": 9,
+    "candidates_count": 10,
     "status": "ok",
-    "updated_at": "2026-12-06T19:54:06.431635+00:00"
+    "updated_at": "2026-12-06T20:43:58.333971+00:00"
   }
 }
