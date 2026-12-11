@@ -2,7 +2,7 @@
 #EXTINF:-1 tvg-id="alwan_sport_5" tvg-name="ALWAN SPORT 5" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 5
 #EXTVLCOPT:http-referrer=https://alwanlive.stream/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://small-mouse-6148.yusfhaval131.workers.dev/chanles6/playlist.m3u8
+https://small-mouse-6148.yusfhaval131.workers.dev/proxy-m3u8?url=https%3A%2F%2Fvsd243.okcdn.ru%2Fhls%2F21972740016772.m3u8%2Fsig%2FKz0Tqqmv9yQ%2Fexpires%2F1797067123562%2FsrcIp%2F172.70.214.230%2Furls%2F178.237.23.47%2FclientType%2F0%2FsrcAg%2FCHROME%2Fmid%2F18157682826884%2F21972740016772_high%2Findex.m3u8
 #EXTINF:-1 tvg-id="alwan_sport_6" tvg-name="ALWAN SPORT 6" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 6
 #EXTVLCOPT:http-referrer=https://alwanlive.stream/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
