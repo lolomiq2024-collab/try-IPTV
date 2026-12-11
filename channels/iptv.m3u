@@ -15,6 +15,18 @@ https://df11.mp4.ir/video/2026/11/321750-569311593/m3u8/360p/out.m3u8
 #EXTVLCOPT:http-referrer=https://alwanlive.stream/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8
+#EXTINF:-1 tvg-id="alwan_tv_21" tvg-name="ALWAN TV 21" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN TV 21
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://small-mouse-6148.yusfhaval131.workers.dev/chanles1/playlist.m3u8
+#EXTINF:-1 tvg-id="alwan_tv_24" tvg-name="ALWAN TV 24" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN TV 24
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://small-mouse-6148.yusfhaval131.workers.dev/chanles1/playlist.m3u8
+#EXTINF:-1 tvg-id="alwan_tv_25" tvg-name="ALWAN TV 25" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN TV 25
+#EXTVLCOPT:http-referrer=https://alwanlive.stream/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://small-mouse-6148.yusfhaval131.workers.dev/chanles1/playlist.m3u8
 #EXTINF:-1 tvg-id="almamlaka_live" tvg-name="Al Mamlaka Live TV" http-referrer="https://almamlakatv.com/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",Al Mamlaka Live TV
 #EXTVLCOPT:http-referrer=https://almamlakatv.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
