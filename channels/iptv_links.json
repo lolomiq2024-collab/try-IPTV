@@ -10,33 +10,33 @@
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_sport_2": {
     "id": "alwan_sport_2",
     "name": "ALWAN SPORT 2",
     "source_url": "https://alwanlive.stream/?tv=2&server=1",
     "page_url": "https://alwanlive.stream/?tv=2&server=1&strem=2",
-    "stream_url": "https://yusfstore.ai.studio/live/chanles3.m3u8",
+    "stream_url": "https://yusfstore.ai.studio/stream/p/AC20xeMjt3rpdJAY4ThUj9IZOq8wCxHtz_z92ugfVFHf0T879qGzbp7bWERolyX2_dtE3K1ntqro4IwStHqeTl99_4fD6Hpn--0VBb1nne09DbdddqyUd5k4Nj9C2JJ0d61pVLRQQPcmerzVZqV12AH3EELwUxXeC9hBNoYGEXfFrCCOoOXTNyWJ4O5alA1NiySOMkRJq5niLMpJzDIkeBcsq9rGlPqyirKe6NjLXVStYI6VLAQDfIRWSLJIpLrse_jK7DIhHA8Ky1n-zhVBBKCJtAbxCyyQ6yu2G0mrL2X9uswZFbWR106DJd9xTTEcpsKCYgT46a-ktslt5aM3r4JL6KninNNaRTgsuTHCJJT5GMWwKaqIBPo3ZA.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://yusfstore.ai.studio/live/chanles3.m3u8",
-    "candidates_count": 3,
+    "last_extracted_stream": "https://yusfstore.ai.studio/stream/p/AC20xeMjt3rpdJAY4ThUj9IZOq8wCxHtz_z92ugfVFHf0T879qGzbp7bWERolyX2_dtE3K1ntqro4IwStHqeTl99_4fD6Hpn--0VBb1nne09DbdddqyUd5k4Nj9C2JJ0d61pVLRQQPcmerzVZqV12AH3EELwUxXeC9hBNoYGEXfFrCCOoOXTNyWJ4O5alA1NiySOMkRJq5niLMpJzDIkeBcsq9rGlPqyirKe6NjLXVStYI6VLAQDfIRWSLJIpLrse_jK7DIhHA8Ky1n-zhVBBKCJtAbxCyyQ6yu2G0mrL2X9uswZFbWR106DJd9xTTEcpsKCYgT46a-ktslt5aM3r4JL6KninNNaRTgsuTHCJJT5GMWwKaqIBPo3ZA.m3u8",
+    "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_sport_3": {
     "id": "alwan_sport_3",
     "name": "ALWAN SPORT 3",
     "source_url": "https://alwanlive.stream/?tv=3&server=1",
     "page_url": "https://alwanlive.stream/?tv=3&server=1&strem=3",
-    "stream_url": "https://small-mouse-6148.yusfhaval131.workers.dev/chanles3/playlist.m3u8",
+    "stream_url": "https://small-mouse-6148.yusfhaval131.workers.dev/proxy-segment?url=https%3A%2F%2Fvsd126.okcdn.ru%2Fhls%2F22022182996612.m3u8%2Fsig%2FRaRVlQmhHwo%2Fexpires%2F1797325169377%2FsrcIp%2F104.23.201.122%2Furls%2F176.112.172.106%2FclientType%2F0%2FsrcAg%2FCHROME%2Fmid%2F18186153238148%2F22022182996612_high%2F4574545651201270017_39.ts",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://small-mouse-6148.yusfhaval131.workers.dev/chanles3/playlist.m3u8",
-    "candidates_count": 3,
+    "last_extracted_stream": "https://small-mouse-6148.yusfhaval131.workers.dev/proxy-segment?url=https%3A%2F%2Fvsd126.okcdn.ru%2Fhls%2F22022182996612.m3u8%2Fsig%2FRaRVlQmhHwo%2Fexpires%2F1797325169377%2FsrcIp%2F104.23.201.122%2Furls%2F176.112.172.106%2FclientType%2F0%2FsrcAg%2FCHROME%2Fmid%2F18186153238148%2F22022182996612_high%2F4574545651201270017_39.ts",
+    "candidates_count": 13,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_sport_4": {
     "id": "alwan_sport_4",
@@ -49,7 +49,7 @@
     "last_extracted_stream": "https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8",
     "candidates_count": 3,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_sport_5": {
     "id": "alwan_sport_5",
@@ -62,7 +62,7 @@
     "last_extracted_stream": "https://small-mouse-6148.yusfhaval131.workers.dev/chanles5/playlist.m3u8",
     "candidates_count": 3,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_sport_6": {
     "id": "alwan_sport_6",
@@ -75,20 +75,20 @@
     "last_extracted_stream": "https://small-mouse-6148.yusfhaval131.workers.dev/chanles6/playlist.m3u8",
     "candidates_count": 3,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_sport_7": {
     "id": "alwan_sport_7",
     "name": "ALWAN SPORT 7",
     "source_url": "https://alwanlive.stream/?tv=7&server=1",
     "page_url": "https://alwanlive.stream/?tv=7&server=1&strem=1",
-    "stream_url": "https://yusfstore.ai.studio/live/chanles1.m3u8",
+    "stream_url": "https://yusfstore.ai.studio/stream/p/AC20xm4_JaslfHNsoiPK4YCStXwk86FCEJ3gIth3hUZkloFvk4kao-Feew3JCxWuHEc-hxSxAKiZj8OmVP84Hllds3AnqqXJ80czr1pkCOAeVy18XUiuL-aqAzjFf5ZaOdcaJTlgU-WLO-pEVxTv_1JDH_kZj7MBhAvNtNvJtKwJrD_XCGCW_KpViqylar_2ZF8jSQMQnbTbaXHr0756BjiQib-JaM3VjlXfzoP-gUk-uSHdt11juD7yOkVbsgWmpAd_cm-lXxupnLsoq-XB564RkmJOFBas7TYGeJtXcdWkoXfWGDTZIesoBjFgaNIPDVlGxL4aHcycK0A9MFVT-7NKRql6BlHmFXxd_DIqlZNPveRHL_9iNRqOoA.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://yusfstore.ai.studio/live/chanles1.m3u8",
-    "candidates_count": 2,
+    "last_extracted_stream": "https://yusfstore.ai.studio/stream/p/AC20xm4_JaslfHNsoiPK4YCStXwk86FCEJ3gIth3hUZkloFvk4kao-Feew3JCxWuHEc-hxSxAKiZj8OmVP84Hllds3AnqqXJ80czr1pkCOAeVy18XUiuL-aqAzjFf5ZaOdcaJTlgU-WLO-pEVxTv_1JDH_kZj7MBhAvNtNvJtKwJrD_XCGCW_KpViqylar_2ZF8jSQMQnbTbaXHr0756BjiQib-JaM3VjlXfzoP-gUk-uSHdt11juD7yOkVbsgWmpAd_cm-lXxupnLsoq-XB564RkmJOFBas7TYGeJtXcdWkoXfWGDTZIesoBjFgaNIPDVlGxL4aHcycK0A9MFVT-7NKRql6BlHmFXxd_DIqlZNPveRHL_9iNRqOoA.m3u8",
+    "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_sport_8": {
     "id": "alwan_sport_8",
@@ -101,46 +101,46 @@
     "last_extracted_stream": "https://koflixstreamtv.site/memfs/d89f513b-1eb6-45f5-81c8-b35f4e9859ec_output_0.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_tv_21": {
     "id": "alwan_tv_21",
     "name": "ALWAN TV 21",
     "source_url": "https://alwanlive.stream/?tv=21&server=1",
     "page_url": "https://alwanlive.stream/?tv=21&server=1&strem=1",
-    "stream_url": "https://yusfstore.ai.studio/live/chanles1.m3u8",
+    "stream_url": "https://yusfstore.ai.studio/stream/p/AC20xt4sKzhQRRJbHvsPi4C7f6MXCyGhCRowf_-9f33bfW4WUkTmc3Z3YUG7okwGClZ6TXjreRUE1QHvyfV3wX3rK5rahV1o49pIXeP_tQX8xNtBdGfY22ldGdXf7r-yyrpl1gM5wFK3RjsbaNrustsr7luZmOHklGEIJ6GMkm4jWaw2RlyWAuCYTb9OC-IUi2ZP-_IV-9C8uN_j_EUvrrm11JNDpSqkcwfM8jIrAE411h3UTxMJK9QHlhreQLuMFryyqNm20qtaa1CdLlGcn56GKwASfOCMus3geYdOyuJZoctLkpwu1_10MJerN_wQzaKOOYHGJ8KSL_8VJvHCBKwVm31fdfADEgAJMb4pRVdjNJLBB2OWiQ.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://yusfstore.ai.studio/live/chanles1.m3u8",
-    "candidates_count": 2,
+    "last_extracted_stream": "https://yusfstore.ai.studio/stream/p/AC20xt4sKzhQRRJbHvsPi4C7f6MXCyGhCRowf_-9f33bfW4WUkTmc3Z3YUG7okwGClZ6TXjreRUE1QHvyfV3wX3rK5rahV1o49pIXeP_tQX8xNtBdGfY22ldGdXf7r-yyrpl1gM5wFK3RjsbaNrustsr7luZmOHklGEIJ6GMkm4jWaw2RlyWAuCYTb9OC-IUi2ZP-_IV-9C8uN_j_EUvrrm11JNDpSqkcwfM8jIrAE411h3UTxMJK9QHlhreQLuMFryyqNm20qtaa1CdLlGcn56GKwASfOCMus3geYdOyuJZoctLkpwu1_10MJerN_wQzaKOOYHGJ8KSL_8VJvHCBKwVm31fdfADEgAJMb4pRVdjNJLBB2OWiQ.m3u8",
+    "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_tv_24": {
     "id": "alwan_tv_24",
     "name": "ALWAN TV 24",
     "source_url": "https://alwanlive.stream/?tv=24&server=1",
     "page_url": "https://alwanlive.stream/?tv=24&server=1&strem=1",
-    "stream_url": "https://yusfstore.ai.studio/live/chanles1.m3u8",
+    "stream_url": "https://yusfstore.ai.studio/stream/p/AC20xjfIa0anmjQFwQ5rQdYwP915ukiIt0xZKvpkAree8uNfElQ2dzCe_96BSzuKgvMax-G6YGRd9M2zelXLGOwlhBE4LicrVveZyD6p4MFOWJie5a9c-IUXqT6A4kVkcyocNWp1Zcya2bbE0A-hB7Q6wHPhkYDNKfDRT5_7YZnLk-vBEv-g9lk-bCVZArfPKQFtCHQkn6Oqu3lLF5SA671KLtoc9olVQOdpEkStvEo8ACVZOJWWlZHH_phexcsLBUJZba9YAODnsqeSiEysf93NMe8xPY51l_N_8cbzdqemIePM04IiyiSdJxxcLTNxZnWdIjIJ06gtS4x4K7EBie7o2oDlHUGKmrelEAhZeUQtZAxZonW7oc-N.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://yusfstore.ai.studio/live/chanles1.m3u8",
-    "candidates_count": 2,
+    "last_extracted_stream": "https://yusfstore.ai.studio/stream/p/AC20xjfIa0anmjQFwQ5rQdYwP915ukiIt0xZKvpkAree8uNfElQ2dzCe_96BSzuKgvMax-G6YGRd9M2zelXLGOwlhBE4LicrVveZyD6p4MFOWJie5a9c-IUXqT6A4kVkcyocNWp1Zcya2bbE0A-hB7Q6wHPhkYDNKfDRT5_7YZnLk-vBEv-g9lk-bCVZArfPKQFtCHQkn6Oqu3lLF5SA671KLtoc9olVQOdpEkStvEo8ACVZOJWWlZHH_phexcsLBUJZba9YAODnsqeSiEysf93NMe8xPY51l_N_8cbzdqemIePM04IiyiSdJxxcLTNxZnWdIjIJ06gtS4x4K7EBie7o2oDlHUGKmrelEAhZeUQtZAxZonW7oc-N.m3u8",
+    "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "alwan_tv_25": {
     "id": "alwan_tv_25",
     "name": "ALWAN TV 25",
     "source_url": "https://alwanlive.stream/?tv=25&server=1",
     "page_url": "https://alwanlive.stream/?tv=25&server=1&strem=1",
-    "stream_url": "https://yusfstore.ai.studio/live/chanles1.m3u8",
+    "stream_url": "https://yusfstore.ai.studio/stream/p/AC20xuEo3KWADTZfKK_nBhc3bZchyAo1eRbnwVx1htYz4bDytu1mVe0Lj3XA7KDUbY7rtAeS7IiqY5HEXb6DQtdHM3xuLk-o-EDvTAVAoQL7_oy-i6Wl7x204z_vqJHGOj9ZH1YpAb5z1Mx9HFi7_v6gzuw1K4rukZ5zTT3bg7MZPNlCMJ57_b1dk-dd67V9Vl_WT2bWqmLlGInv5K2BfrCuJplJ70aiVJFRYxKeMTEofovQWZaA53A9d7No4_wMEqqD_H3447LqrHWjmYLKZML2DDBwhGsjk3eYR5Abis8TsEV9thpqMjx_aa1T4s7qQVlVF8D9U1zjqXI2N_-aea04x7B31s8tC7BZlYT9Ar1q2NOzQ-3TAQ.m3u8",
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://yusfstore.ai.studio/live/chanles1.m3u8",
-    "candidates_count": 2,
+    "last_extracted_stream": "https://yusfstore.ai.studio/stream/p/AC20xuEo3KWADTZfKK_nBhc3bZchyAo1eRbnwVx1htYz4bDytu1mVe0Lj3XA7KDUbY7rtAeS7IiqY5HEXb6DQtdHM3xuLk-o-EDvTAVAoQL7_oy-i6Wl7x204z_vqJHGOj9ZH1YpAb5z1Mx9HFi7_v6gzuw1K4rukZ5zTT3bg7MZPNlCMJ57_b1dk-dd67V9Vl_WT2bWqmLlGInv5K2BfrCuJplJ70aiVJFRYxKeMTEofovQWZaA53A9d7No4_wMEqqD_H3447LqrHWjmYLKZML2DDBwhGsjk3eYR5Abis8TsEV9thpqMjx_aa1T4s7qQVlVF8D9U1zjqXI2N_-aea04x7B31s8tC7BZlYT9Ar1q2NOzQ-3TAQ.m3u8",
+    "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   },
   "almamlaka_live": {
     "id": "almamlaka_live",
@@ -153,6 +153,6 @@
     "last_extracted_stream": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/chunklist__3.m3u8",
     "candidates_count": 10,
     "status": "ok",
-    "updated_at": "2026-12-14T06:18:44.485743+00:00"
+    "updated_at": "2026-12-14T08:58:53.639808+00:00"
   }
 }
