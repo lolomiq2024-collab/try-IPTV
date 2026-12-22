@@ -132,14 +132,24 @@ def score_stream(url: str, channel_num: str | None = None, index: int = 0, total
     return s
 
 
+def is_master_stream(url: str) -> bool:
+    parsed = urlparse(url)
+    qs = parse_qs(parsed.query)
+    target = unquote(qs["url"][0]) if "url" in qs and qs["url"] else url
+    path = urlparse(target).path.lower()
+    return path.endswith(".m3u8") and any(token in path for token in ("master", "playlist"))
+
+
 def pick_best_stream(captured_urls: list[str], source_url: str) -> str | None:
     if not captured_urls:
         return None
+    masters = [url for url in captured_urls if is_master_stream(url)]
+    candidates = masters or captured_urls
     ch_num = extract_channel_num(source_url)
-    total = len(captured_urls)
+    total = len(candidates)
     scored = [
         (score_stream(u, ch_num, idx, total), idx, u)
-        for idx, u in enumerate(captured_urls)
+        for idx, u in enumerate(candidates)
     ]
     return sorted(scored, key=lambda item: (item[0], item[1]), reverse=True)[0][2]
 

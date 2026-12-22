@@ -57,7 +57,7 @@ final class LinkExtractor {
     private static final String PLAY_JS =
             "(function(){try{"
             + "var v=document.querySelectorAll('video');"
-            + "for(var i=0;i<v.length;i++){try{v[i].muted=true;var p=v[i].play();if(p&&p.catch)p.catch(function(){});}catch(e){}}"
+            + "for(var i=0;i<v.length;i++){try{var p=v[i].play();if(p&&p.catch)p.catch(function(){});}catch(e){}}"
             + "var sel=['.jw-icon-display','.vjs-big-play-button','.plyr__control--overlaid','.fp-play',"
             + "'.play-button','.play-btn','.play','[aria-label*=\"play\" i]','[title*=\"play\" i]','#player','video'];"
             + "for(var j=0;j<sel.length;j++){var e=document.querySelector(sel[j]);"
