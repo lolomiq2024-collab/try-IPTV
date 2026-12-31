@@ -1,4 +1,6 @@
 """يستخرج روابط m3u8 من صفحات البث الرسمية. التشغيل: python extract.py"""
+import re
+
 from playwright.sync_api import sync_playwright
 
 CHANNELS = [  # (الاسم، المجموعة، صفحة البث الرسمية)
@@ -20,12 +22,12 @@ def extract(browser, page_url):
     context.on("request", lambda r: found.append((r.url, r.headers.get("referer", page_url)))
                if ".m3u8" in r.url.lower() else None)
     try:
-        page.goto(page_url, wait_until="domcontentloaded", timeout=60000)
-        for attempt in range(20):
+        response = page.goto(page_url, wait_until="domcontentloaded", timeout=60000)
+        for attempt in range(30):
             if found:
                 break
             page.wait_for_timeout(1000)
-            if attempt in (5, 10):  # محاولة الضغط على زر التشغيل
+            if attempt in (5, 10, 18):  # محاولة الضغط على زر التشغيل
                 for frame in page.frames:
                     try:
                         frame.locator(".vjs-big-play-button, .jw-icon-display, "
@@ -33,6 +35,20 @@ def extract(browser, page_url):
                     except Exception:
                         pass
         page.wait_for_timeout(2000)
+        if not found:  # الرابط قد يكون مكتوباً في الصفحة دون أن يطلبه المشغّل
+            for frame in page.frames:
+                try:
+                    html = frame.content().replace("\\/", "/").replace("\\u002F", "/")
+                except Exception:
+                    continue
+                match = re.search(r"""https?://[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*""", html)
+                if match:
+                    found.append((match.group(0).replace("&amp;", "&"), page_url))
+                    break
+        if not found:  # تشخيص سبب الفشل
+            print("   الحالة:", response.status if response else "?", "| العنوان:", page.title())
+            for frame in page.frames[1:]:
+                print("   إطار:", frame.url[:150])
     except Exception as error:
         print("   خطأ:", str(error).splitlines()[0])
     finally:
