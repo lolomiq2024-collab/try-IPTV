@@ -1,4 +1,95 @@
 {
+  "jordan_tv": {
+    "id": "jordan_tv",
+    "name": "التلفزيون الأردني",
+    "source_url": "https://www.jrtv.gov.jo/ar/live-tv",
+    "page_url": "https://www.jrtv.gov.jo/ar/tv-izle/%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89/413700?list=943396&name=%25d8%25a7%25d9%2584%25d8%25a8%25d8%25ab-%25d8%25a7%25d9%2584%25d9%2585%25d8%25a8%25d8%25a7%25d8%25b4%25d8%25b1",
+    "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/KHBTCC/playlist.m3u8",
+    "referer": "https://www.jrtv.gov.jo/",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "last_extracted_stream": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/KHBTCC/playlist.m3u8",
+    "candidates_count": 17,
+    "status": "ok",
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+  },
+  "jordan_sport": {
+    "id": "jordan_sport",
+    "name": "القناة الرياضية الأردنية",
+    "source_url": "https://www.jrtv.gov.jo/ar/tv-izle/%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9/413703",
+    "page_url": "https://www.jrtv.gov.jo/ar/tv-izle/%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9/413703",
+    "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/KHBTCC/playlist.m3u8",
+    "referer": "https://www.jrtv.gov.jo/",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "last_extracted_stream": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/KHBTCC/playlist.m3u8",
+    "candidates_count": 18,
+    "status": "ok",
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+  },
+  "al_mamlaka": {
+    "id": "al_mamlaka",
+    "name": "قناة المملكة",
+    "source_url": "https://almamlakatv.com/ar/live",
+    "page_url": "https://almamlakatv.com/ar/live",
+    "stream_url": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/playlist-hls-dvr.m3u8",
+    "referer": "https://almamlakatv.com/",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "last_extracted_stream": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/playlist-hls-dvr.m3u8",
+    "candidates_count": 11,
+    "status": "ok",
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+  },
+  "roya_tv": {
+    "id": "roya_tv",
+    "name": "رؤيا",
+    "source_url": "https://roya.tv/live-stream?lang=en",
+    "page_url": "https://roya.tv/live-stream?lang=en",
+    "stream_url": null,
+    "referer": null,
+    "user_agent": null,
+    "last_extracted_stream": null,
+    "candidates_count": 0,
+    "status": "no_stream_found",
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+  },
+  "roya_news": {
+    "id": "roya_news",
+    "name": "رؤيا الإخبارية",
+    "source_url": "https://roya.tv/live-stream/21?lang=en",
+    "page_url": "https://roya.tv/live-stream/21?lang=en",
+    "stream_url": "https://live.kwikmotion.com/royanewslive/royanews_360p/hdntl=exp=1798978860~acl=%2froyanewslive%2froyanews_360p%2f*~data=hdntl~hmac=c98f8a8e2131d4b8653bbcd3a939406d40553bd8215f5a190734107238872a3c/chunks.m3u8",
+    "referer": "https://roya.tv/",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "last_extracted_stream": "https://live.kwikmotion.com/royanewslive/royanews_360p/hdntl=exp=1798978860~acl=%2froyanewslive%2froyanews_360p%2f*~data=hdntl~hmac=c98f8a8e2131d4b8653bbcd3a939406d40553bd8215f5a190734107238872a3c/chunks.m3u8",
+    "candidates_count": 1,
+    "status": "ok",
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+  },
+  "quran_sa": {
+    "id": "quran_sa",
+    "name": "القرآن الكريم",
+    "source_url": "https://aloula.sba.sa/en/live/quran",
+    "page_url": "https://aloula.sba.sa/en/live/quran",
+    "stream_url": "https://live.kwikmotion.com/ksaquranlive/ksaquran.smil/playlist_dvr.m3u8?hdnts=exp=1798892482~acl=/ksaquranlive/ksaquran.smil/*~hmac=ea32487aa7d32d1836e89ef97fc3cacbe9d653a34aec1094447b4561f981ed4d",
+    "referer": "https://aloula.sba.sa/",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "last_extracted_stream": "https://live.kwikmotion.com/ksaquranlive/ksaquran.smil/playlist_dvr.m3u8?hdnts=exp=1798892482~acl=/ksaquranlive/ksaquran.smil/*~hmac=ea32487aa7d32d1836e89ef97fc3cacbe9d653a34aec1094447b4561f981ed4d",
+    "candidates_count": 5,
+    "status": "ok",
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+  },
+  "sunna_sa": {
+    "id": "sunna_sa",
+    "name": "السنة النبوية",
+    "source_url": "https://aloula.sba.sa/en/live/sunna",
+    "page_url": "https://aloula.sba.sa/en/live/sunna",
+    "stream_url": "https://live.kwikmotion.com/ksasunnalive/ksasunna.smil/playlist_dvr.m3u8?hdnts=exp=1798892495~acl=/ksasunnalive/ksasunna.smil/*~hmac=65e67c800543eb3726d871cc307bd15696c8685cd2a7258aec59698539ac2b85",
+    "referer": "https://aloula.sba.sa/",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "last_extracted_stream": "https://live.kwikmotion.com/ksasunnalive/ksasunna.smil/playlist_dvr.m3u8?hdnts=exp=1798892495~acl=/ksasunnalive/ksasunna.smil/*~hmac=65e67c800543eb3726d871cc307bd15696c8685cd2a7258aec59698539ac2b85",
+    "candidates_count": 5,
+    "status": "ok",
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+  },
   "alwan_sport_1": {
     "id": "alwan_sport_1",
     "name": "ALWAN SPORT 1",
@@ -10,7 +101,7 @@
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
   },
   "alwan_sport_2": {
     "id": "alwan_sport_2",
@@ -21,9 +112,9 @@
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 3,
+    "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
   },
   "alwan_sport_3": {
     "id": "alwan_sport_3",
@@ -34,9 +125,9 @@
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 3,
+    "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
   },
   "alwan_sport_4": {
     "id": "alwan_sport_4",
@@ -47,9 +138,9 @@
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 3,
+    "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
   },
   "alwan_sport_5": {
     "id": "alwan_sport_5",
@@ -60,9 +151,9 @@
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 3,
+    "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
   },
   "alwan_sport_6": {
     "id": "alwan_sport_6",
@@ -73,9 +164,9 @@
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 3,
+    "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
   },
   "alwan_sport_7": {
     "id": "alwan_sport_7",
@@ -86,9 +177,9 @@
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 3,
+    "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
   },
   "alwan_sport_8": {
     "id": "alwan_sport_8",
@@ -99,60 +190,8 @@
     "referer": "https://alwanlive.stream/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 4,
+    "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
-  },
-  "alwan_tv_21": {
-    "id": "alwan_tv_21",
-    "name": "ALWAN TV 21",
-    "source_url": "https://alwanlive.stream/?tv=21&server=1",
-    "page_url": "https://alwanlive.stream/live1/sirver1",
-    "stream_url": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "referer": "https://alwanlive.stream/",
-    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 2,
-    "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
-  },
-  "alwan_tv_24": {
-    "id": "alwan_tv_24",
-    "name": "ALWAN TV 24",
-    "source_url": "https://alwanlive.stream/?tv=24&server=1",
-    "page_url": "https://alwanlive.stream/live1/sirver1",
-    "stream_url": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "referer": "https://alwanlive.stream/",
-    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 2,
-    "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
-  },
-  "alwan_tv_25": {
-    "id": "alwan_tv_25",
-    "name": "ALWAN TV 25",
-    "source_url": "https://alwanlive.stream/?tv=25&server=1",
-    "page_url": "https://alwanlive.stream/live1/sirver1",
-    "stream_url": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "referer": "https://alwanlive.stream/",
-    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
-    "candidates_count": 2,
-    "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
-  },
-  "almamlaka_live": {
-    "id": "almamlaka_live",
-    "name": "Al Mamlaka Live TV",
-    "source_url": "https://almamlakatv.com/ar/live",
-    "page_url": "https://almamlakatv.com/ar/live",
-    "stream_url": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/playlist-hls-dvr.m3u8",
-    "referer": "https://almamlakatv.com/",
-    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/playlist-hls-dvr.m3u8",
-    "candidates_count": 9,
-    "status": "ok",
-    "updated_at": "2027-01-02T09:59:19.019751+00:00"
+    "updated_at": "2027-01-02T12:18:50.930648+00:00"
   }
 }
