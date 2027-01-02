@@ -38,12 +38,13 @@ def looks_like_stream(url: str) -> bool:
         ".svg", ".ico", ".woff", ".woff2", ".ttf", ".webp", ".mp4", ".m4s"
     )
     if any(lower.endswith(ext) or f"{ext}?" in lower for ext in bad_exts):
-        return False
+        if not any(k in lower for k in ["live", "stream", "playlist", "hls"]):
+            return False
 
-    if any(tok in lower for tok in [".m3u8", ".mpd", "playlist.m3u8", "chunklist", "manifest"]):
+    if any(tok in lower for tok in [".m3u8", ".mpd", "playlist.m3u8", "chunklist", "manifest", "hls"]):
         return True
 
-    if "/live/" in lower and any(k in lower for k in ["m3u8", "mpd", "hls", "stream", "index"]):
+    if "/live/" in lower and any(k in lower for k in ["m3u8", "mpd", "hls", "stream", "index", "playlist"]):
         return True
 
     return False
@@ -61,12 +62,12 @@ def is_challenge_title(title: str | None) -> bool:
     if not title:
         return False
     t = title.strip().lower()
-    return any(k in t for k in ["just a moment", "attention required", "checking your browser", "ddos-guard"])
+    return any(k in t for k in ["just a moment", "attention required", "checking your browser", "ddos-guard", "cloudflare"])
 
 
 def extract_channel_num(source_url: str) -> str | None:
     qs = parse_qs(urlparse(source_url).query)
-    for key in ("tv", "channel", "ch"):
+    for key in ("tv", "channel", "ch", "id"):
         if key in qs and qs[key]:
             return str(qs[key][0]).strip()
     m = re.search(r"(?:tv|channel|ch)[=_-]?(\d+)", source_url, flags=re.IGNORECASE)
@@ -85,9 +86,12 @@ def score_stream(url: str, channel_num: str | None = None, index: int = 0, total
         s += 14
 
     if ".m3u8" in inner_lower or "playlist.m3u8" in inner_lower:
-        s += 15
+        s += 20
     elif ".mpd" in inner_lower or "manifest" in inner_lower:
-        s += 12
+        s += 15
+
+    if "master" in inner_lower or "playlist" in inner_lower:
+        s += 10
 
     if ".ts" in inner_lower and ".m3u8" not in inner_lower:
         s -= 12
@@ -98,33 +102,11 @@ def score_stream(url: str, channel_num: str | None = None, index: int = 0, total
         s -= 10
 
     if channel_num:
-        patterns = [
-            f"tv={channel_num}",
-            f"channel={channel_num}",
-            f"ch={channel_num}",
-            f"/ch{channel_num}",
-            f"ch{channel_num}",
-            f"_{channel_num}",
-            f"-{channel_num}",
-            f"/{channel_num}/",
-            f"sport_{channel_num}",
-            f"sport{channel_num}",
-            f"sport-{channel_num}",
-            f"sport_{channel_num}_hd",
-            f"sport {channel_num} hd",
-            f"sport%20{channel_num}%20hd",
-        ]
-        if any(p in lower or p in inner_lower for p in patterns):
-            s += 45
-
-    if "bein" in inner_lower and "workers.dev" in lower:
-        s += 15
-
-    if "koflixstreamtv.site" in inner_lower and channel_num:
-        s -= 35
+        if channel_num in lower or channel_num in inner_lower:
+            s += 35
 
     if total > 1:
-        s += int((index / (total - 1)) * 8)
+        s += int((index / max(1, total - 1)) * 8)
 
     if any(w in inner_lower for w in ["default", "fallback", "promo", "preroll", "ads"]):
         s -= 15
@@ -137,7 +119,7 @@ def is_master_stream(url: str) -> bool:
     qs = parse_qs(parsed.query)
     target = unquote(qs["url"][0]) if "url" in qs and qs["url"] else url
     path = urlparse(target).path.lower()
-    return path.endswith(".m3u8") and any(token in path for token in ("master", "playlist"))
+    return (path.endswith(".m3u8") or ".m3u8" in path) and any(token in path for token in ("master", "playlist", "index", "live"))
 
 
 def pick_best_stream(captured_urls: list[str], source_url: str) -> str | None:
@@ -161,7 +143,7 @@ def click_channel_button(page, channel_name: str | None, channel_num: str | None
     js_click = """({ chName, chNum }) => {
         const targetName = (chName || '').trim().toLowerCase();
         const targetNum = (chNum || '').trim();
-        const candidates = Array.from(document.querySelectorAll('button, a, div, span, li'));
+        const candidates = Array.from(document.querySelectorAll('button, a, div, span, li, .channel-item, .tv-item'));
 
         const matches = [];
         for (const el of candidates) {
@@ -179,29 +161,28 @@ def click_channel_button(page, channel_name: str | None, channel_num: str | None
                 el.className || ''
             ].join(' ');
 
-            const nameMatch = targetName && textLower.includes(targetName);
-            const sportNumMatch = targetNum && (
-                new RegExp('alwan\\s*sport\\s*' + targetNum + '\\b', 'i').test(text) ||
-                new RegExp('sport\\s*' + targetNum + '\\b', 'i').test(text) ||
-                new RegExp('(^|\\s|[^0-9])' + targetNum + '($|\\s|[^0-9])').test(text)
-            );
-            const attrMatch = targetNum && new RegExp('(tv|channel|ch)[=_:-]?' + targetNum + '\\b', 'i').test(attrs);
+            const nameMatch = targetName && (textLower.includes(targetName) || targetName.includes(textLower));
+            const numMatch = targetNum && new RegExp('\\\\b' + targetNum + '\\\\b').test(attrs + ' ' + text);
 
-            if ((nameMatch || sportNumMatch || attrMatch) && text.length > 0 && text.length <= 80) {
-                matches.push({ el, area: rect.width * rect.height, nameMatch, sportNumMatch });
+            if ((nameMatch || numMatch) && text.length > 0 && text.length <= 120) {
+                matches.push({ el, area: rect.width * rect.height, nameMatch, numMatch });
             }
         }
 
         if (!matches.length) return false;
         matches.sort((a, b) => {
-            const scoreA = (a.nameMatch ? 20 : 0) + (a.sportNumMatch ? 10 : 0) - Math.min(a.area / 10000, 10);
-            const scoreB = (b.nameMatch ? 20 : 0) + (b.sportNumMatch ? 10 : 0) - Math.min(b.area / 10000, 10);
+            const scoreA = (a.nameMatch ? 20 : 0) + (a.numMatch ? 15 : 0) - Math.min(a.area / 10000, 10);
+            const scoreB = (b.nameMatch ? 20 : 0) + (b.numMatch ? 15 : 0) - Math.min(b.area / 10000, 10);
             return scoreB - scoreA;
         });
 
-        matches[0].el.scrollIntoView({ block: 'center' });
-        matches[0].el.click();
-        return true;
+        try {
+            matches[0].el.scrollIntoView({ block: 'center' });
+            matches[0].el.click();
+            return true;
+        } catch (e) {
+            return false;
+        }
     }"""
 
     clicked = False
@@ -231,31 +212,47 @@ def collect_frame_urls(frame, record_url):
                 const found = [];
                 const iframes = [];
                 document.querySelectorAll('iframe').forEach(el => {
-                    const src = el.getAttribute('src') || el.getAttribute('data-src') || el.src || '';
-                    if (src) iframes.push(src);
-                    if (src) found.push(src);
+                    const src = el.getAttribute('src') || el.getAttribute('data-src') || el.getAttribute('data-url') || el.src || '';
+                    if (src) { iframes.push(src); found.push(src); }
                 });
-                document.querySelectorAll('video, source').forEach(el => {
+                document.querySelectorAll('video, source, audio').forEach(el => {
                     if (el.src) found.push(el.src);
                     if (el.currentSrc) found.push(el.currentSrc);
-                    for (const attr of ['data-src', 'data-url', 'data-stream', 'data-hls', 'data-player']) {
+                    for (const attr of ['data-src', 'data-url', 'data-stream', 'data-hls', 'data-player', 'data-setup']) {
                         const v = el.getAttribute(attr);
                         if (v) found.push(v);
                     }
                 });
-                const html = document.documentElement.innerHTML || '';
-                const m3u8Matches = html.match(/https?:\/\/[^"'\s<>]+\.m3u8[^"'\s<>]*/gi) || [];
-                const mpdMatches = html.match(/https?:\/\/[^"'\s<>]+\.mpd[^"'\s<>]*/gi) || [];
+
+                document.querySelectorAll('script').forEach(s => {
+                    const text = s.textContent || s.innerText || '';
+                    if (text) {
+                        const urlMatches = text.match(/https?:\\/\\/[^"'\\s<>]+\\.(?:m3u8|mpd|ts|m3u)[^"'\\s<>]*/gi) || [];
+                        urlMatches.forEach(u => found.push(u.replace(/\\\\u002F/g, '/').replace(/\\\\\\//g, '/')));
+                        
+                        const jsonMatches = text.match(/(?:file|source|stream|hls|dash|playlist|url)\\s*[:=]\\s*["'](https?:\\/\\/[^"']+)["']/gi) || [];
+                        jsonMatches.forEach(jm => {
+                            const m = jm.match(/["'](https?:\\/\\/[^"']+)["']/);
+                            if (m && m[1]) found.push(m[1].replace(/\\\\u002F/g, '/').replace(/\\\\\\//g, '/'));
+                        });
+                    }
+                });
+
+                const html = (document.documentElement.innerHTML || '').replace(/\\\\\\//g, '/').replace(/\\\\u002F/g, '/');
+                const m3u8Matches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.m3u8[^"'\\s<>]*/gi) || [];
+                const mpdMatches = html.match(/https?:\\/\\/[^"'\\s<>]+\\.mpd[^"'\\s<>]*/gi) || [];
+                
                 const atobMatches = [];
-                const b64Regex = /(?:atob\s*\(\s*["']([A-Za-z0-9+/=]{16,})["']\s*\))/gi;
+                const b64Regex = /(?:atob\\s*\\(\\s*["']([A-Za-z0-9+\\/=]{16,})["']\\s*\\))/gi;
                 let m;
                 while ((m = b64Regex.exec(html)) !== null) {
                     atobMatches.push(m[1]);
                 }
+
                 return {
                     candidates: found.concat(m3u8Matches, mpdMatches),
-                    b64: atobMatches.slice(0, 8),
-                    iframes: iframes.slice(0, 8),
+                    b64: atobMatches.slice(0, 12),
+                    iframes: iframes.slice(0, 12),
                     video_count: document.querySelectorAll('video').length,
                     iframe_count: document.querySelectorAll('iframe').length
                 };
@@ -290,7 +287,7 @@ def extract_stream_from_page(page, source_url: str, channel_name: str | None = N
             return
         full_url = urljoin(source_url, candidate.strip())
         lower = full_url.lower()
-        if any(k in lower for k in ["m3u8", "mpd", "stream", "player", "live", "hls", "manifest", "workers.dev", "embed", "channel", "tv="]):
+        if any(k in lower for k in ["m3u8", "mpd", "stream", "player", "live", "hls", "manifest", "workers.dev", "embed", "channel", "tv=", "playlist"]):
             if full_url not in seen_interesting:
                 seen_interesting.add(full_url)
                 interesting_requests.append(full_url)
@@ -303,25 +300,33 @@ def extract_stream_from_page(page, source_url: str, channel_name: str | None = N
 
     def on_response(response):
         record_url(response.url)
+        try:
+            ct = response.headers.get("content-type", "").lower()
+            if "json" in ct or "text" in ct:
+                body = response.text()
+                for u in re.findall(r"https?://[^\s\"'<>]+\.(?:m3u8|mpd|ts)[^\s\"'<>]*", body, re.IGNORECASE):
+                    record_url(u)
+        except Exception:
+            pass
 
     page.on("request", on_request)
     page.on("response", on_response)
 
     try:
-        page.goto(source_url, wait_until="domcontentloaded", timeout=35000)
+        page.goto(source_url, wait_until="domcontentloaded", timeout=40000)
     except Exception as e:
         page.remove_listener("request", on_request)
         page.remove_listener("response", on_response)
         return None, source_url, captured_urls, f"goto_error: {e}", {}
 
-    for _ in range(25):
+    for _ in range(30):
         try:
             title = page.title()
         except Exception:
             title = ""
         if not is_challenge_title(title) and captured_urls:
             break
-        if not is_challenge_title(title) and _ >= 3:
+        if not is_challenge_title(title) and _ >= 4:
             break
         page.wait_for_timeout(1000)
 
@@ -332,18 +337,26 @@ def extract_stream_from_page(page, source_url: str, channel_name: str | None = N
         ".vjs-big-play-button",
         ".jw-icon-display",
         ".plyr__control--overlaid",
+        ".fp-play",
+        ".play-btn",
         "video",
+        "button",
+        "div[role='button']"
     ]
     for frame in [page.main_frame] + [f for f in page.frames if f != page.main_frame]:
         for sel in play_selectors:
             try:
                 loc = frame.locator(sel).first
-                if loc.count() > 0 and loc.is_visible():
-                    loc.click(timeout=1500)
+                if loc.count() > 0:
+                    loc.click(timeout=1500, force=True)
             except Exception:
                 pass
 
     for _ in range(wait_seconds):
+        try:
+            page.evaluate("window.scrollBy(0, 100)")
+        except Exception:
+            pass
         if len(captured_urls) >= 4 and any(".m3u8" in u.lower() or ".mpd" in u.lower() for u in captured_urls):
             page.wait_for_timeout(1500)
             break
@@ -384,8 +397,11 @@ def extract_stream_from_page(page, source_url: str, channel_name: str | None = N
     }
 
     final_page_url = page.url or source_url
-    page.remove_listener("request", on_request)
-    page.remove_listener("response", on_response)
+    try:
+        page.remove_listener("request", on_request)
+        page.remove_listener("response", on_response)
+    except Exception:
+        pass
 
     best_url = pick_best_stream(captured_urls, source_url)
     status = "ok" if best_url else "no_stream_found"
@@ -405,7 +421,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(
             headless=True,
-            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"]
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox", "--autoplay-policy=no-user-gesture-required"]
         )
 
         for item in sources:
@@ -420,11 +436,12 @@ def main():
                 user_agent=DEFAULT_USER_AGENT,
                 viewport={"width": 1280, "height": 720},
                 ignore_https_errors=True,
+                locale="ar",
             )
             page = context.new_page()
             try:
                 stream_url, final_page_url, all_found, status, debug_info = extract_stream_from_page(
-                    page, url, channel_name=name, wait_seconds=15
+                    page, url, channel_name=name, wait_seconds=18
                 )
             finally:
                 try:

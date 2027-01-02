@@ -1,5 +1,40 @@
 [
   {
+    "id": "jordan_tv",
+    "name": "التلفزيون الأردني",
+    "url": "https://www.jrtv.gov.jo/ar/live-tv"
+  },
+  {
+    "id": "jordan_sport",
+    "name": "القناة الرياضية الأردنية",
+    "url": "https://www.jrtv.gov.jo/ar/tv-izle/%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9/413703"
+  },
+  {
+    "id": "al_mamlaka",
+    "name": "قناة المملكة",
+    "url": "https://almamlakatv.com/ar/live"
+  },
+  {
+    "id": "roya_tv",
+    "name": "رؤيا",
+    "url": "https://roya.tv/live-stream?lang=en"
+  },
+  {
+    "id": "roya_news",
+    "name": "رؤيا الإخبارية",
+    "url": "https://roya.tv/live-stream/21?lang=en"
+  },
+  {
+    "id": "quran_sa",
+    "name": "القرآن الكريم",
+    "url": "https://aloula.sba.sa/en/live/quran"
+  },
+  {
+    "id": "sunna_sa",
+    "name": "السنة النبوية",
+    "url": "https://aloula.sba.sa/en/live/sunna"
+  },
+  {
     "id": "alwan_sport_1",
     "name": "ALWAN SPORT 1",
     "url": "https://alwanlive.stream/?tv=1&server=1"
@@ -38,25 +73,5 @@
     "id": "alwan_sport_8",
     "name": "ALWAN SPORT 8",
     "url": "https://alwanlive.stream/?tv=8&server=1"
-  },
-  {
-    "id": "alwan_tv_21",
-    "name": "ALWAN TV 21",
-    "url": "https://alwanlive.stream/?tv=21&server=1"
-  },
-  {
-    "id": "alwan_tv_24",
-    "name": "ALWAN TV 24",
-    "url": "https://alwanlive.stream/?tv=24&server=1"
-  },
-  {
-    "id": "alwan_tv_25",
-    "name": "ALWAN TV 25",
-    "url": "https://alwanlive.stream/?tv=25&server=1"
-  },
-  {
-    "id": "almamlaka_live",
-    "name": "Al Mamlaka Live TV",
-    "url": "https://almamlakatv.com/ar/live"
   }
 ]
