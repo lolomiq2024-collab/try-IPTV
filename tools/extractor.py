@@ -267,7 +267,40 @@ def extract_live_links(
             resolved_url = resolve_watch_url(
                 resolved_url, wait_seconds=wait_seconds, headless=headless
             )
-        videos, embed_report = collect(resolved_url, wait_seconds, headless, max_embeds)
+        
+        # Try yt-dlp first for fast and robust extraction (bypassing Cloudflare/anti-bot)
+        videos = []
+        try:
+            import yt_dlp
+            ydl_opts = {"quiet": True, "skip_download": True}
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(resolved_url, download=False)
+                if info:
+                    formats = info.get("formats") or [info]
+                    for f in formats:
+                        u = f.get("url")
+                        if u:
+                            videos.append({
+                                "url": clean(u),
+                                "format": detect_format(u),
+                                "referer": resolved_url,
+                                "source": "yt-dlp"
+                            })
+                    if not videos and info.get("url"):
+                        u = info.get("url")
+                        videos.append({
+                            "url": clean(u),
+                            "format": detect_format(u),
+                            "referer": resolved_url,
+                            "source": "yt-dlp"
+                        })
+        except Exception:
+            pass
+
+        embed_report = []
+        if not videos:
+            videos, embed_report = collect(resolved_url, wait_seconds, headless, max_embeds)
+
         result = {
             "source_url": resolved_url,
             "total_found": len(videos),

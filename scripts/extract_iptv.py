@@ -277,6 +277,29 @@ def collect_frame_urls(frame, record_url):
 
 def extract_stream_from_page(page, source_url: str, channel_name: str | None = None, wait_seconds: int = 15):
     captured_urls = []
+    
+    # Try yt-dlp first for fast and robust extraction
+    try:
+        import yt_dlp
+        ydl_opts = {"quiet": True, "skip_download": True}
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(source_url, download=False)
+            if info:
+                formats = info.get("formats") or [info]
+                for f in formats:
+                    u = f.get("url")
+                    if u and looks_like_stream(u):
+                        captured_urls.append(u)
+                if not captured_urls and info.get("url") and looks_like_stream(info.get("url")):
+                    captured_urls.append(info.get("url"))
+    except Exception:
+        pass
+
+    if captured_urls:
+        best_url = pick_best_stream(captured_urls, source_url)
+        if best_url:
+            return best_url, source_url, captured_urls, "ok", {"title": "yt-dlp", "captured_urls": captured_urls}
+
     interesting_requests = []
     seen = set()
     seen_interesting = set()
