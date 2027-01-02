@@ -22,6 +22,9 @@ MAX_PROBE_CANDIDATES = int(os.environ.get("IPTV_MAX_PROBES", "10"))
 MAX_RESPONSE_BODY_BYTES = 1_500_000
 MAX_MANIFEST_BYTES = 512_000
 MAX_FALLBACKS = 3
+SHORT_TOKEN_TTL_SECONDS = 1800  # 30 minutes
+VERY_SHORT_TOKEN_TTL_SECONDS = 300  # 5 minutes (e.g. Akamai hdnts= 2-30s)
+GENERIC_PLAYER_UA = "ExoPlayer/2.19.1"
 
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -186,6 +189,7 @@ AR_KEYWORD_ALIASES: dict[str, tuple[str, ...]] = {
 # Provenance weights (higher = stronger evidence that this stream is actively used by the page)
 PROVENANCE_WEIGHTS: dict[str, int] = {
     "network_manifest": 45,
+    "promoted_variant": 42,
     "yt_dlp_manifest": 35,
     "dom_video": 28,
     "network_req": 20,
@@ -201,6 +205,7 @@ PROVENANCE_WEIGHTS: dict[str, int] = {
 # Source priority when deciding which candidate URLs to spend HTTP probes on
 SOURCE_PRELIM_BOOST = (
     "network_manifest",
+    "promoted_variant",
     "yt_dlp_manifest",
     "dom_video",
     "network_req",
@@ -215,6 +220,7 @@ class Candidate:
     sources: set[str] = field(default_factory=set)
     referer: str | None = None
     origin: str | None = None
+    origin_omitted: bool = False
     user_agent: str | None = None
     status_code: int | None = None
     content_type: str | None = None
@@ -229,6 +235,7 @@ class Candidate:
     first_seen_order: int = 0
     stream_type: str | None = None  # "hls" or "dash"
     first_variant_url: str | None = None
+    variant_urls: list[dict[str, Any]] = field(default_factory=list)
     first_segment_url: str | None = None
     # Standalone verification (Android-like HTTP probe)
     verified: bool = False
@@ -245,6 +252,9 @@ class Candidate:
     from_proxy_url: str | None = None
     cookie_header: str | None = None
     sibling_matched: bool = False
+    verified_referer: str | None = None
+    verified_origin: str | None = None
+    verified_ua: str | None = None
 
     def effective_url(self) -> str:
         return self.final_url or self.url
@@ -598,6 +608,7 @@ def parse_hls_manifest(body: str, base_url: str) -> dict[str, Any]:
     max_bandwidth = 0
     best_variant_url: str | None = None
     best_variant_score = -1
+    variant_urls: list[dict[str, Any]] = []
     first_segment_url: str | None = None
 
     pending_inf: dict[str, Any] | None = None
@@ -634,6 +645,13 @@ def parse_hls_manifest(body: str, base_url: str) -> dict[str, Any]:
                 # Prefer highest reasonable resolution (prefer <= 1080p for Android compatibility)
                 h = pending_inf["height"]
                 bw = pending_inf["bw"]
+                if not h:
+                    hm = re.search(r"(?:^|[^0-9])(2160|1440|1080|720|576|540|480|360|240|144)p(?:$|[^a-z0-9])", resolved, re.IGNORECASE)
+                    if hm:
+                        h = int(hm.group(1))
+                        if h > max_height:
+                            max_height = h
+                variant_urls.append({"url": resolved, "height": h or None, "bw": bw or None})
                 rank = (1_000_000 if 480 <= h <= 1080 else 0) + h * 100 + (bw // 1000)
                 if rank > best_variant_score:
                     best_variant_score = rank
@@ -654,6 +672,7 @@ def parse_hls_manifest(body: str, base_url: str) -> dict[str, Any]:
         "max_height": max_height or None,
         "bandwidth": max_bandwidth or None,
         "first_variant_url": best_variant_url,
+        "variant_urls": variant_urls,
         "first_segment_url": first_segment_url,
     }
 
@@ -700,6 +719,8 @@ def apply_manifest_info(cand: Candidate, info: dict[str, Any]):
         cand.bandwidth = max(cand.bandwidth or 0, int(info["bandwidth"]))
     if info.get("first_variant_url") and not cand.first_variant_url:
         cand.first_variant_url = info["first_variant_url"]
+    if info.get("variant_urls"):
+        cand.variant_urls = list(info["variant_urls"])
     if info.get("first_segment_url") and not cand.first_segment_url:
         cand.first_segment_url = info["first_segment_url"]
 
@@ -769,9 +790,10 @@ def verify_candidate(cand: Candidate, fallback_referer: str, cookie_header: str 
     t0 = time.monotonic()
     ua = cand.user_agent or DEFAULT_USER_AGENT
     ref = cand.referer or fallback_referer
-    org = cand.origin or build_origin(ref)
+    org = None if cand.origin_omitted else (cand.origin or build_origin(ref))
+    used_org = org
 
-    headers = _build_probe_headers(ua, ref, org)
+    headers = _build_probe_headers(ua, ref, used_org)
     status, final_url, ct, data, err = _http_fetch(cand.url, headers, verify_tls=True)
 
     # Retry once with insecure TLS only if TLS verification failed (record it clearly)
@@ -780,9 +802,21 @@ def verify_candidate(cand: Candidate, fallback_referer: str, cookie_header: str 
         if status and 200 <= status < 400:
             cand.tls_insecure = True
 
+    # Retry without Origin if 401/403 (e.g. Akamai hdntl minted without Origin returns 403 when Origin is sent!)
+    if status in (401, 403) and used_org is not None:
+        no_org_headers = _build_probe_headers(ua, ref, None)
+        no_status, no_final, no_ct, no_data, no_err = _http_fetch(
+            cand.url, no_org_headers, verify_tls=not cand.tls_insecure
+        )
+        if no_status and 200 <= no_status < 400:
+            status, final_url, ct, data, err = no_status, no_final, no_ct, no_data, no_err
+            used_org = None
+            cand.origin = None
+            cand.origin_omitted = True
+
     # Retry once with browser cookies if standalone header request got 401/403
     if status in (401, 403) and cookie_header:
-        c_headers = _build_probe_headers(ua, ref, org, cookie=cookie_header)
+        c_headers = _build_probe_headers(ua, ref, used_org, cookie=cookie_header)
         c_status, c_final, c_ct, c_data, c_err = _http_fetch(
             cand.url, c_headers, verify_tls=not cand.tls_insecure
         )
@@ -802,6 +836,9 @@ def verify_candidate(cand: Candidate, fallback_referer: str, cookie_header: str 
     cand.final_url = final_url
     cand.content_type = ct or cand.content_type
     cand.token_exp = extract_token_exp(final_url) or extract_token_exp(cand.url) or cand.token_exp
+    cand.verified_ua = ua
+    cand.verified_referer = ref
+    cand.verified_origin = used_org
 
     text = data.decode("utf-8", errors="ignore").lstrip()
     if text.startswith("#EXTM3U"):
@@ -822,7 +859,7 @@ def verify_candidate(cand: Candidate, fallback_referer: str, cookie_header: str 
     if cand.stream_type == "hls" and not cand.has_drm:
         seg_url = cand.first_segment_url
         if cand.is_master and cand.first_variant_url:
-            v_headers = _build_probe_headers(ua, ref, org, cookie=cand.cookie_header)
+            v_headers = _build_probe_headers(ua, ref, used_org, cookie=cand.cookie_header)
             v_status, v_final, _, v_data, _ = _http_fetch(
                 cand.first_variant_url, v_headers, timeout=min(PROBE_TIMEOUT, 5.0), verify_tls=not cand.tls_insecure
             )
@@ -840,7 +877,7 @@ def verify_candidate(cand: Candidate, fallback_referer: str, cookie_header: str 
                 return
 
         if seg_url:
-            s_headers = _build_probe_headers(ua, ref, org, cookie=cand.cookie_header, byte_range=True)
+            s_headers = _build_probe_headers(ua, ref, used_org, cookie=cand.cookie_header, byte_range=True)
             s_status, _, _, s_data, _ = _http_fetch(
                 seg_url,
                 s_headers,
@@ -851,14 +888,70 @@ def verify_candidate(cand: Candidate, fallback_referer: str, cookie_header: str 
             cand.first_segment_ok = bool(s_status and 200 <= s_status < 400 and len(s_data) > 0)
 
 
+def promote_long_lived_variants(
+    candidates: dict[str, Candidate],
+    record_candidate,
+    fallback_referer: str,
+    cookie_header: str | None = None,
+) -> list[Candidate]:
+    """Promote durable variant URLs (e.g. 24h Akamai hdntl=) discovered inside short-lived masters (e.g. 20s hdnts=)."""
+    now = int(time.time())
+    promoted: list[Candidate] = []
+    for cand in list(candidates.values()):
+        if not (cand.verify_hls_ok and cand.is_master and not cand.has_drm and cand.variant_urls):
+            continue
+        master_exp = cand.token_exp
+        if master_exp is None or (master_exp - now) >= SHORT_TOKEN_TTL_SECONDS:
+            continue
+        for vinfo in cand.variant_urls:
+            v_url = vinfo.get("url")
+            if not v_url:
+                continue
+            v_exp = extract_token_exp(v_url)
+            if not v_exp or v_exp < (now + SHORT_TOKEN_TTL_SECONDS) or v_exp <= (master_exp + 300):
+                continue
+            v_cand = record_candidate(
+                v_url,
+                "promoted_variant",
+                base_url=cand.effective_url(),
+                referer=cand.verified_referer or cand.referer or fallback_referer,
+                origin=None if cand.origin_omitted else (cand.verified_origin or cand.origin),
+                user_agent=cand.verified_ua or cand.user_agent or DEFAULT_USER_AGENT,
+            )
+            if not v_cand:
+                continue
+            if cand.origin_omitted:
+                v_cand.origin_omitted = True
+                v_cand.origin = None
+            elif cand.verified_origin:
+                v_cand.origin = cand.verified_origin
+                v_cand.origin_omitted = False
+            if cand.verified_ua:
+                v_cand.user_agent = cand.verified_ua
+            if cand.verified_referer:
+                v_cand.referer = cand.verified_referer
+            if vinfo.get("height"):
+                v_cand.max_height = max(v_cand.max_height or 0, int(vinfo["height"]))
+            if vinfo.get("bw"):
+                v_cand.bandwidth = max(v_cand.bandwidth or 0, int(vinfo["bw"]))
+            if cand.is_live is not None and v_cand.is_live is None:
+                v_cand.is_live = cand.is_live
+            if not v_cand.verified:
+                verify_candidate(v_cand, fallback_referer, cookie_header=cookie_header or cand.cookie_header)
+            promoted.append(v_cand)
+    return promoted
+
+
 def check_requires_headers(cand: Candidate) -> bool | None:
     if not cand.verify_hls_ok:
         return None
     if cand.used_cookie:
         return True
+    # Use a generic player UA with no Origin/Referer/Cookie so UA-bound tokens (e.g. Akamai hdntl)
+    # are accurately flagged as requiring exact headers.
     status, _, _, data, _ = _http_fetch(
         cand.effective_url(),
-        {"User-Agent": cand.user_agent or DEFAULT_USER_AGENT},
+        {"User-Agent": GENERIC_PLAYER_UA},
         timeout=min(PROBE_TIMEOUT, 4.0),
         max_bytes=4096,
         verify_tls=not cand.tls_insecure,
@@ -1001,9 +1094,18 @@ def score_candidate(
     if BAD_WORD_RE.search(inner_lower):
         s -= 20
 
-    # Penalize already-expired tokens
-    if cand.token_exp and cand.token_exp < int(time.time()):
-        s -= 60
+    # Penalize expired and short-lived tokens (e.g. Akamai hdnts= expires in ~2-30s);
+    # reward durable tokens (e.g. Akamai hdntl= valid for 24h).
+    if cand.token_exp:
+        ttl = cand.token_exp - int(time.time())
+        if ttl <= 0:
+            s -= 120
+        elif ttl < VERY_SHORT_TOKEN_TTL_SECONDS:
+            s -= 95
+        elif ttl < SHORT_TOKEN_TTL_SECONDS:
+            s -= 45
+        elif ttl >= 6 * 3600:
+            s += 12
 
     # Tiny tie-breaker favoring later-captured active requests slightly
     if total > 1:
@@ -1405,7 +1507,7 @@ def extract_stream_from_page(
         cand.sources.add(source_tag)
         if referer and not cand.referer:
             cand.referer = referer
-        if origin and not cand.origin:
+        if origin and not cand.origin and not cand.origin_omitted:
             cand.origin = origin
         if user_agent and not cand.user_agent:
             cand.user_agent = user_agent
@@ -1417,7 +1519,7 @@ def extract_stream_from_page(
             apply_manifest_info(cand, manifest_info)
         return cand
 
-    # Stage 1: yt-dlp (collects ALL formats + manifest_url; never short-circuits low-res/unverified)
+    # Stage 1: yt-dlp (collects ALL formats + manifest_url; never short-circuits low-res/unverified/short-lived)
     if not skip_ytdlp:
         collect_ytdlp_candidates(source_url, record_candidate)
         if candidates and not skip_verify:
@@ -1425,14 +1527,19 @@ def extract_stream_from_page(
             top_yt = prelim_yt[:3]
             for c in top_yt:
                 verify_candidate(c, build_referer(source_url, source_url))
+            promote_long_lived_variants(candidates, record_candidate, build_referer(source_url, source_url))
             best_yt = rank_candidates(candidates, profile, include_verification=True)[0]
-            # Early return ONLY if yt-dlp found a verified, live, master/HD playable stream!
+            yt_ttl = (best_yt.token_exp - int(time.time())) if best_yt.token_exp else None
+            yt_durable = (yt_ttl is None) or (yt_ttl >= SHORT_TOKEN_TTL_SECONDS)
+            yt_good_quality = (best_yt.is_master and best_yt.variants_count >= 2) or (best_yt.max_height or 0) >= 720
+            # Early return ONLY if yt-dlp found a verified, live, durable, multi-variant/HD playable stream!
             if (
                 best_yt.verify_hls_ok
                 and best_yt.first_segment_ok is not False
                 and best_yt.is_live is not False
                 and not best_yt.has_drm
-                and (best_yt.is_master or (best_yt.max_height or 0) >= 720)
+                and yt_durable
+                and yt_good_quality
             ):
                 best_yt.requires_headers = check_requires_headers(best_yt)
                 fallbacks = [
@@ -1748,6 +1855,7 @@ def extract_stream_from_page(
         for cand in prelim[:MAX_PROBE_CANDIDATES]:
             cookie_hdr = _format_cookies_for_url(browser_cookies, cand.url)
             verify_candidate(cand, default_ref, cookie_header=cookie_hdr)
+        promote_long_lived_variants(candidates, record_candidate, default_ref)
 
     ranked = rank_candidates(candidates, profile, include_verification=not skip_verify)
     best_cand: Candidate | None = ranked[0] if ranked else None
@@ -1764,6 +1872,8 @@ def extract_stream_from_page(
         status = "unverified"
     elif not skip_verify and best_cand.first_segment_ok is False:
         status = "segment_failed"
+    elif not skip_verify and best_cand.token_exp and best_cand.token_exp <= int(time.time()) + 60:
+        status = "token_expired"
     else:
         status = "ok"
 
@@ -1865,9 +1975,17 @@ def main():
 
             stream_url = best_cand.effective_url() if best_cand else None
             is_good = status == "ok" and bool(stream_url)
-            referer = (best_cand.referer or build_referer(url, final_page_url)) if best_cand else None
-            origin = (best_cand.origin or build_origin(referer)) if best_cand else None
-            user_agent = (best_cand.user_agent or DEFAULT_USER_AGENT) if best_cand else None
+            referer = (
+                best_cand.verified_referer or best_cand.referer or build_referer(url, final_page_url)
+            ) if best_cand else None
+            origin = (
+                None
+                if best_cand.origin_omitted
+                else (best_cand.verified_origin or best_cand.origin or build_origin(referer))
+            ) if best_cand else None
+            user_agent = (
+                best_cand.verified_ua or best_cand.user_agent or DEFAULT_USER_AGENT
+            ) if best_cand else None
             cookie = best_cand.cookie_header if (best_cand and best_cand.used_cookie) else None
 
             token_exp_iso = None
