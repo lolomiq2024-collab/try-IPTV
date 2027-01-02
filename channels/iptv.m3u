@@ -11,18 +11,22 @@ https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/KHBTCC/playlist.m3u8
 #EXTVLCOPT:http-referrer=https://almamlakatv.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/playlist-hls-dvr.m3u8
+#EXTINF:-1 tvg-id="roya_tv" tvg-name="رؤيا" http-referrer="https://roya.tv/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",رؤيا
+#EXTVLCOPT:http-referrer=https://roya.tv/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://live.kwikmotion.com/royatvlive/royatv_360p/hdntl=exp=1798979344~acl=%2froyatvlive%2froyatv_360p%2f*~data=hdntl~hmac=fb85b1be7a4ac24faa0c49a54e9e3412014e7fad1ea56bb33a446befbdffeb76/chunks.m3u8
 #EXTINF:-1 tvg-id="roya_news" tvg-name="رؤيا الإخبارية" http-referrer="https://roya.tv/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",رؤيا الإخبارية
 #EXTVLCOPT:http-referrer=https://roya.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://live.kwikmotion.com/royanewslive/royanews_360p/hdntl=exp=1798978860~acl=%2froyanewslive%2froyanews_360p%2f*~data=hdntl~hmac=c98f8a8e2131d4b8653bbcd3a939406d40553bd8215f5a190734107238872a3c/chunks.m3u8
+https://live.kwikmotion.com/royanewslive/royanews_360p/hdntl=exp=1798979345~acl=%2froyanewslive%2froyanews_360p%2f*~data=hdntl~hmac=6cbe75b870a788166a00b9cdb0882477bc09f851790d06af52d1ea86b320f494/chunks.m3u8
 #EXTINF:-1 tvg-id="quran_sa" tvg-name="القرآن الكريم" http-referrer="https://aloula.sba.sa/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",القرآن الكريم
 #EXTVLCOPT:http-referrer=https://aloula.sba.sa/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://live.kwikmotion.com/ksaquranlive/ksaquran.smil/playlist_dvr.m3u8?hdnts=exp=1798892482~acl=/ksaquranlive/ksaquran.smil/*~hmac=ea32487aa7d32d1836e89ef97fc3cacbe9d653a34aec1094447b4561f981ed4d
+https://live.kwikmotion.com/ksaquranlive/ksaquran.smil/playlist_dvr.m3u8?hdnts=exp=1798892967~acl=/ksaquranlive/ksaquran.smil/*~hmac=9ba6ba3dca93fcfac92795af8cf1875f3a16bf4e53c7d50ffda13f907f7d74e9
 #EXTINF:-1 tvg-id="sunna_sa" tvg-name="السنة النبوية" http-referrer="https://aloula.sba.sa/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",السنة النبوية
 #EXTVLCOPT:http-referrer=https://aloula.sba.sa/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://live.kwikmotion.com/ksasunnalive/ksasunna.smil/playlist_dvr.m3u8?hdnts=exp=1798892495~acl=/ksasunnalive/ksasunna.smil/*~hmac=65e67c800543eb3726d871cc307bd15696c8685cd2a7258aec59698539ac2b85
+https://live.kwikmotion.com/ksasunnalive/ksasunna.smil/playlist_dvr.m3u8?hdnts=exp=1798892979~acl=/ksasunnalive/ksasunna.smil/*~hmac=48affd4e56db4669834e31ee645571463c1211222b83e9af05b65dc90edc78a4
 #EXTINF:-1 tvg-id="alwan_sport_2" tvg-name="ALWAN SPORT 2" http-referrer="https://alwanlive.stream/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",ALWAN SPORT 2
 #EXTVLCOPT:http-referrer=https://alwanlive.stream/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36

@@ -10,7 +10,7 @@
     "last_extracted_stream": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/KHBTCC/playlist.m3u8",
     "candidates_count": 17,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "jordan_sport": {
     "id": "jordan_sport",
@@ -23,7 +23,7 @@
     "last_extracted_stream": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/KHBTCC/playlist.m3u8",
     "candidates_count": 18,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "al_mamlaka": {
     "id": "al_mamlaka",
@@ -36,59 +36,59 @@
     "last_extracted_stream": "https://fastly.live.brightcove.com/6376826200112/eu-central-1/6415809151001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWlod3RhLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNTgwOTE1MTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1ODA5MTUxMDAxIl0sImp0aSI6IjYzNzY4MjYyMDAxMTIifQ.EBaDAQiDkyoRKYIjLROyrZzKFPcftOUxk4ftmhtVsEk/playlist-hls-dvr.m3u8",
     "candidates_count": 11,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "roya_tv": {
     "id": "roya_tv",
     "name": "رؤيا",
-    "source_url": "https://roya.tv/live-stream?lang=en",
-    "page_url": "https://roya.tv/live-stream?lang=en",
-    "stream_url": null,
-    "referer": null,
-    "user_agent": null,
-    "last_extracted_stream": null,
-    "candidates_count": 0,
-    "status": "no_stream_found",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "source_url": "https://roya.tv/live-stream/1",
+    "page_url": "https://roya.tv/live-stream/1",
+    "stream_url": "https://live.kwikmotion.com/royatvlive/royatv_360p/hdntl=exp=1798979344~acl=%2froyatvlive%2froyatv_360p%2f*~data=hdntl~hmac=fb85b1be7a4ac24faa0c49a54e9e3412014e7fad1ea56bb33a446befbdffeb76/chunks.m3u8",
+    "referer": "https://roya.tv/",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "last_extracted_stream": "https://live.kwikmotion.com/royatvlive/royatv_360p/hdntl=exp=1798979344~acl=%2froyatvlive%2froyatv_360p%2f*~data=hdntl~hmac=fb85b1be7a4ac24faa0c49a54e9e3412014e7fad1ea56bb33a446befbdffeb76/chunks.m3u8",
+    "candidates_count": 1,
+    "status": "ok",
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "roya_news": {
     "id": "roya_news",
     "name": "رؤيا الإخبارية",
     "source_url": "https://roya.tv/live-stream/21?lang=en",
     "page_url": "https://roya.tv/live-stream/21?lang=en",
-    "stream_url": "https://live.kwikmotion.com/royanewslive/royanews_360p/hdntl=exp=1798978860~acl=%2froyanewslive%2froyanews_360p%2f*~data=hdntl~hmac=c98f8a8e2131d4b8653bbcd3a939406d40553bd8215f5a190734107238872a3c/chunks.m3u8",
+    "stream_url": "https://live.kwikmotion.com/royanewslive/royanews_360p/hdntl=exp=1798979345~acl=%2froyanewslive%2froyanews_360p%2f*~data=hdntl~hmac=6cbe75b870a788166a00b9cdb0882477bc09f851790d06af52d1ea86b320f494/chunks.m3u8",
     "referer": "https://roya.tv/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://live.kwikmotion.com/royanewslive/royanews_360p/hdntl=exp=1798978860~acl=%2froyanewslive%2froyanews_360p%2f*~data=hdntl~hmac=c98f8a8e2131d4b8653bbcd3a939406d40553bd8215f5a190734107238872a3c/chunks.m3u8",
+    "last_extracted_stream": "https://live.kwikmotion.com/royanewslive/royanews_360p/hdntl=exp=1798979345~acl=%2froyanewslive%2froyanews_360p%2f*~data=hdntl~hmac=6cbe75b870a788166a00b9cdb0882477bc09f851790d06af52d1ea86b320f494/chunks.m3u8",
     "candidates_count": 1,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "quran_sa": {
     "id": "quran_sa",
     "name": "القرآن الكريم",
     "source_url": "https://aloula.sba.sa/en/live/quran",
     "page_url": "https://aloula.sba.sa/en/live/quran",
-    "stream_url": "https://live.kwikmotion.com/ksaquranlive/ksaquran.smil/playlist_dvr.m3u8?hdnts=exp=1798892482~acl=/ksaquranlive/ksaquran.smil/*~hmac=ea32487aa7d32d1836e89ef97fc3cacbe9d653a34aec1094447b4561f981ed4d",
+    "stream_url": "https://live.kwikmotion.com/ksaquranlive/ksaquran.smil/playlist_dvr.m3u8?hdnts=exp=1798892967~acl=/ksaquranlive/ksaquran.smil/*~hmac=9ba6ba3dca93fcfac92795af8cf1875f3a16bf4e53c7d50ffda13f907f7d74e9",
     "referer": "https://aloula.sba.sa/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://live.kwikmotion.com/ksaquranlive/ksaquran.smil/playlist_dvr.m3u8?hdnts=exp=1798892482~acl=/ksaquranlive/ksaquran.smil/*~hmac=ea32487aa7d32d1836e89ef97fc3cacbe9d653a34aec1094447b4561f981ed4d",
-    "candidates_count": 5,
+    "last_extracted_stream": "https://live.kwikmotion.com/ksaquranlive/ksaquran.smil/playlist_dvr.m3u8?hdnts=exp=1798892967~acl=/ksaquranlive/ksaquran.smil/*~hmac=9ba6ba3dca93fcfac92795af8cf1875f3a16bf4e53c7d50ffda13f907f7d74e9",
+    "candidates_count": 8,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "sunna_sa": {
     "id": "sunna_sa",
     "name": "السنة النبوية",
     "source_url": "https://aloula.sba.sa/en/live/sunna",
     "page_url": "https://aloula.sba.sa/en/live/sunna",
-    "stream_url": "https://live.kwikmotion.com/ksasunnalive/ksasunna.smil/playlist_dvr.m3u8?hdnts=exp=1798892495~acl=/ksasunnalive/ksasunna.smil/*~hmac=65e67c800543eb3726d871cc307bd15696c8685cd2a7258aec59698539ac2b85",
+    "stream_url": "https://live.kwikmotion.com/ksasunnalive/ksasunna.smil/playlist_dvr.m3u8?hdnts=exp=1798892979~acl=/ksasunnalive/ksasunna.smil/*~hmac=48affd4e56db4669834e31ee645571463c1211222b83e9af05b65dc90edc78a4",
     "referer": "https://aloula.sba.sa/",
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "last_extracted_stream": "https://live.kwikmotion.com/ksasunnalive/ksasunna.smil/playlist_dvr.m3u8?hdnts=exp=1798892495~acl=/ksasunnalive/ksasunna.smil/*~hmac=65e67c800543eb3726d871cc307bd15696c8685cd2a7258aec59698539ac2b85",
-    "candidates_count": 5,
+    "last_extracted_stream": "https://live.kwikmotion.com/ksasunnalive/ksasunna.smil/playlist_dvr.m3u8?hdnts=exp=1798892979~acl=/ksasunnalive/ksasunna.smil/*~hmac=48affd4e56db4669834e31ee645571463c1211222b83e9af05b65dc90edc78a4",
+    "candidates_count": 8,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "alwan_sport_1": {
     "id": "alwan_sport_1",
@@ -101,7 +101,7 @@
     "last_extracted_stream": null,
     "candidates_count": 0,
     "status": "no_stream_found",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "alwan_sport_2": {
     "id": "alwan_sport_2",
@@ -114,7 +114,7 @@
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
     "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "alwan_sport_3": {
     "id": "alwan_sport_3",
@@ -127,7 +127,7 @@
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
     "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "alwan_sport_4": {
     "id": "alwan_sport_4",
@@ -140,7 +140,7 @@
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
     "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "alwan_sport_5": {
     "id": "alwan_sport_5",
@@ -153,7 +153,7 @@
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
     "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "alwan_sport_6": {
     "id": "alwan_sport_6",
@@ -166,7 +166,7 @@
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
     "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "alwan_sport_7": {
     "id": "alwan_sport_7",
@@ -179,7 +179,7 @@
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
     "candidates_count": 4,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   },
   "alwan_sport_8": {
     "id": "alwan_sport_8",
@@ -192,6 +192,6 @@
     "last_extracted_stream": "https://hls.goodgame.ru/manifest/224034_master.m3u8",
     "candidates_count": 5,
     "status": "ok",
-    "updated_at": "2027-01-02T12:18:50.930648+00:00"
+    "updated_at": "2027-01-02T12:27:52.294484+00:00"
   }
 }
