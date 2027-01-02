@@ -548,15 +548,18 @@ def format_android_uri(
     user_agent: str | None = None,
     referer: str | None = None,
     origin: str | None = None,
+    cookie: str | None = None,
 ) -> str:
-    """Format stream URL compatible with PlayerActivity.java (`url|hdr:ua=...&ref=...`)."""
+    """Format stream URL compatible with PlayerActivity.java (`url|hdr:ua=...&ref=...&org=...&ck=...`)."""
     parts: list[str] = []
     if user_agent:
         parts.append(f"ua={quote(user_agent, safe='')}")
     if referer:
         parts.append(f"ref={quote(referer, safe='')}")
-    if origin and origin.rstrip("/") != (referer or "").rstrip("/"):
+    if origin:
         parts.append(f"org={quote(origin, safe='')}")
+    if cookie:
+        parts.append(f"ck={quote(cookie, safe='')}")
     return f"{stream_url}|hdr:{'&'.join(parts)}" if parts else stream_url
 
 
@@ -1890,7 +1893,13 @@ def main():
                 last_good_updated_at = prev.get("last_good_updated_at")
 
             android_uri = (
-                format_android_uri(stream_url, user_agent=user_agent, referer=referer, origin=origin)
+                format_android_uri(
+                    stream_url,
+                    user_agent=user_agent,
+                    referer=referer,
+                    origin=origin,
+                    cookie=cookie,
+                )
                 if stream_url
                 else None
             )

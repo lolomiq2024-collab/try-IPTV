@@ -2001,11 +2001,13 @@ function ipMerge(list){
 }
 var IP_AR=/[\u0600-\u06FF]|arabic|(^|[\s\-_])(al|el)[\s\-_]|mbc|rotana|jazeera|arabiya|arabia|roya|alkass|bein|ssc |dubai|sharjah|saudi|kuwait|qatar|oman|bahrain|jordan|egypt|nile|cairo|lebanon|syria|iraq|libya|tunis|algeri|morocc|palestin|sudan|yemen|ajman|emirates|abu ?dhabi|dream|cbc|ontv|nessma|ennahar|echorouk|medi ?1|2m |lbc|almanar|mamlaka|amman|quran|makkah|madina|iqra|ksa|sky ?news ?arab|bbc ?arab|dw ?arab|france ?24 ?arab|trt ?arab|ten tv|alghad|sama tv|future tv|orient/i;
 var IP_NOTAR=/(hindi|tamil|malayalam|telugu|urdu|punjabi|bangla|kannada|marathi|gujarati|asianet|zee |star ?plus|sony |colors|filipino|tagalog|persian|farsi|turk|kurd|rudaw)/i;
-/* ترويسات القناة من القائمة (Referer / User-Agent) تُلحق بالرابط ليقرأها المشغّل */
+/* ترويسات القناة من القائمة (Referer / Origin / User-Agent / Cookie) تُلحق بالرابط ليقرأها المشغّل */
 function ipHdr(L,i,j){
   var s=L.slice(i,j).join('\n'),h=[],m;
   m=/http-user-agent=(?:"([^"]*)"|([^\r\n]*))/.exec(s);if(m&&(m[1]||m[2])){h.push('ua='+encodeURIComponent(m[1]||m[2]));}
   m=/http-referr?er=(?:"([^"]*)"|([^\r\n]*))/.exec(s);if(m&&(m[1]||m[2])){h.push('ref='+encodeURIComponent(m[1]||m[2]));}
+  m=/http-origin=(?:"([^"]*)"|([^\r\n]*))/.exec(s);if(m&&(m[1]||m[2])){h.push('org='+encodeURIComponent(m[1]||m[2]));}
+  m=/http-cookie=(?:"([^"]*)"|([^\r\n]*))/.exec(s);if(m&&(m[1]||m[2])){h.push('ck='+encodeURIComponent(m[1]||m[2]));}
   return h.length?'|hdr:'+h.join('&'):'';
 }
 function ipParse(txt,strict){
