@@ -37,5 +37,5 @@ jobs:
         env:
           GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODEL: google/gemini-3.8-flash
+          MODEL: google/gemini-3.5-flash-lite
           USE_GITHUB_TOKEN: "true"
