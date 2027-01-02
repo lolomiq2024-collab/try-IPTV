@@ -28,10 +28,14 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - uses: anomalyco/opencode/github@latest
+      # Pinned to OpenCode 1: the ready-made action installs v2, which has no `github run`.
+      - name: Install OpenCode
+        run: npm install -g opencode-ai@1.19.6
+
+      - name: Run OpenCode
+        run: opencode github run
         env:
           GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          model: google/gemini-3.8-flash
-          use_github_token: true
+          MODEL: google/gemini-3.8-flash
+          USE_GITHUB_TOKEN: "true"
