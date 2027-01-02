@@ -236,6 +236,8 @@ public class PlayerActivity extends Activity {
                 String value = Uri.decode(pair.substring(eq + 1));
                 if (pair.startsWith("ua=")) agent = value;
                 else if (pair.startsWith("ref=")) headers.put("Referer", value);
+                else if (pair.startsWith("org=")) headers.put("Origin", value);
+                else if (pair.startsWith("ck=")) headers.put("Cookie", value);
             }
         }
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
